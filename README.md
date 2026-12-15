@@ -1,6 +1,6 @@
 # 东北大学浑南校区 · NEU Hunnan 3D
 
-[English](README_EN.md) · [模型下载](models/) · [构建与渲染](BUILD.md) · [参考资料](CREDITS.txt)
+**[下载完整校园 .blend · 441.3 MB](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)**　[渲染指南](BUILD.md)　[独立建筑](models/)　[English](README_EN.md)
 
 ![从东南方向看图书馆与学馆群](docs/media/05.jpg)
 
@@ -8,9 +8,11 @@
 
 ## 从这里开始
 
+- **编辑完整校园**　从上方链接直接下载一个文件，用 Blender 4.5 LTS 打开即可。46 个预置机位之外，也可以添加新相机和漫游路径。47 张图像已打包。修改前建议先另存副本。
+
 - **看校园**　下载仓库后用浏览器打开 [docs/index.html](docs/index.html)，可按区域浏览 17 张预览图。打开 [中庭全景](docs/atrium.html) 可拖动环视。两个页面都能离线使用。
 - **编辑建筑**　从下表下载单体文件，建议用 Blender 4.5 LTS 打开。模型已打包所用图像，无需先运行建模脚本。
-- **生成校园**　按 [构建指南](BUILD.md) 在本机生成可编辑的校园和独立图书馆工程。公开版使用局部米制坐标，+X 朝东，+Y 朝北。
+- **从源码构建**　按 [构建指南](BUILD.md) 在本机生成 38 机位的基础场景和独立图书馆。所有场景均使用局部米制坐标，+X 朝东，+Y 朝北。
 
 | 可直接下载的工程 | 内容 | 文件大小 |
 | --- | --- | ---: |
@@ -36,11 +38,13 @@
 | **西看台白天** | **西看台夜景** |
 | ![西看台斜视](docs/media/12.jpg) | ![西看台夜景](docs/media/14.jpg) |
 
-## 公开版与展示版
+## 完整工程与程序化构建版
 
 影集选自 46 机位的展示版。[展示版统计](data/showcase.json) 记录了约 2115 万个三角面、19690 个植被实例和 47 张打包图像。统计网格时排除了预览树冠，未展开重复实例和修改器。
 
-公开源码以 38 机位版本为基础，保留校园建筑、体育设施、图书馆内景、道路和植被生成程序。它省略校徽、手写校名轮廓及后续基于影像配准的道路和三栋楼细化数据。部分屋面和场地会与影集有差异。本仓库不含展示版校园总工程、卫星底图、参考照片、现场视频或 8K 原图。
+主分支的建模源码以 38 机位版本为基础，保留校园建筑、体育设施、图书馆内景、道路和植被生成程序。它省略校徽、手写校名轮廓及后续基于影像配准的道路和三栋楼细化数据。部分屋面和场地会与影集有差异。需要修改影集中的校园时，请直接下载 [Release](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) 中的完整工程。主分支的 Download ZIP 只包含源码、单体工程和预览。未提供原始卫星图、参考照片、现场视频或 8K 渲染原图。
+
+如果单文件下载受限，可以下载[分卷备份](https://github.com/stephenzhang0529/NEU-Hunnan-3D/archive/refs/heads/campus-v1.zip)，解压后按[还原说明](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/README.md)合并。完整工程校验值见 [SHA-256](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend.sha256)。
 
 ## 贡献和授权
 

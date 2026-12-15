@@ -43,3 +43,6 @@ __pycache__/
 **/aerial.jpg
 **/survey/
 **/Film/
+
+# Full scene and split volumes live on the campus-v1 branch and in Releases.
+/campus/

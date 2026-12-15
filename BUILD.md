@@ -1,5 +1,21 @@
 # 构建与渲染 / Build and render
 
+## 完整校园 / Full campus
+
+先下载 [NEU-Hunnan.blend](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)。保留这个文件即可编辑和渲染。下方源码生成步骤是可选项。需要用影集参数重新渲染时，将单文件放在主分支的仓库根目录（与 build.sh 同级），再从根目录执行下面的命令。
+
+Download the full scene separately. Open it directly to edit. For scripted rendering, place the file in the repository root, alongside build.sh. Run the following command there.
+
+```bash
+blender -b NEU-Hunnan.blend --disable-autoexec --python-exit-code 1 -P src/render.py -- 21
+```
+
+默认输出预览。完整工程支持从 01 到 46 号机位。脚本输出到 src/preview 或 src/masters。使用 `MODE=masters` 会套用相应机位的高清分辨率和采样上限，计算量较大。详情见[自定机位与光照](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/RENDER.md)。原始采样来自渲染记录，未逐个机位重新渲染比对。
+
+```bash
+MODE=masters blender -b NEU-Hunnan.blend --disable-autoexec --python-exit-code 1 -P src/render.py -- 21
+```
+
 ## 单体模型
 
 用 Blender 4.5 LTS 打开 `models/` 中任一文件。数字小键盘 0 切换相机视角，F12 渲染当前相机。建议先将分辨率百分比及采样上限调低试渲。要修改模型，请另存副本。
@@ -10,7 +26,7 @@
 sha256sum -c models/SHA256SUMS
 ```
 
-## 生成公开版校园
+## 从源码生成基础校园（可选）
 
 在 Linux 下准备 Bash、Python 3.10 或更新版本、Blender 4.5 LTS。原展示版使用 Blender 4.5.17。把 Blender 加入 PATH 或用 BLENDER 指定可执行文件的绝对路径。首次构建从 Poly Haven 下载 CC0 资源，之后复用本地资源并联网检查元数据。构建不依赖八张显卡。
 
