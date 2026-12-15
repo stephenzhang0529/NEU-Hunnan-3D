@@ -6,7 +6,7 @@
 
 An unofficial Blender reconstruction of Northeastern University's Hunnan campus in Shenyang, China. Dimensions, planting and parts of the interiors are estimates. The project is intended for visual exploration.
 
-Open [the gallery](docs/index.html) locally after downloading the repository. It includes 17 rendered views and an interactive [library panorama](docs/atrium.html). Three editable Blender projects in [models](models/) cover the west grandstand, laboratory B and two buildings on the south side of campus.
+Explore the [interactive campus map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) with 46 views and panoramas of the south plaza and library atrium. For offline access, download the repository and open [docs/index.html](docs/index.html). Three editable Blender projects in [models](models/) cover the west grandstand, laboratory B and two buildings on the south side of campus.
 
 The public generator targets 38 cameras. Gallery images were selected from a later 46-camera scene. The complete scene is available as a separate Release download with 47 packed images. The source generator omits later imagery-based adjustments and university insignia. Roofs, roads and landscaping therefore differ between versions. No source imagery, video or 8K masters are distributed. Third-party marks and designs in the model are excluded from the license.
 

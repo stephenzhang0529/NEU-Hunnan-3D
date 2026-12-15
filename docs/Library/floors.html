@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东北大学浑南校区图书馆 · 五层切面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111815;color:#f6f1df;font:14px/1.75 "Noto Sans CJK SC",sans-serif}
+main{max-width:1580px;margin:auto;display:grid;grid-template-columns: minmax(0,1fr) clamp(320px,29vw,410px);min-height:100dvh}
+section{background:#090e0d;display:grid;place-items:center;height:100dvh;position:sticky;top:0}
+figure{width:min(100%,100dvh);aspect-ratio:1;position:relative;overflow:hidden;margin:0;touch-action:none;cursor:zoom-in}
+#plan{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+aside{padding:clamp(18px,2vw,32px);align-self:center}
+small,.level,dt{font:12px/1.5 ui-monospace,monospace;color:#ebb187;letter-spacing:.105em}
+h1,h2{font:500 26px/1.45 "Noto Serif CJK SC","Songti SC",serif;margin:5px 0 15px}
+h2{font-size:20px;margin:6px 0}p{color:#c1cac5;font-size:13px}button,a{border:1px solid #48534b;border-radius:5px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none;padding:6px 11px}
+button:hover,a:hover,button[aria-pressed=true]{background:#58392c;border-color:#f1ad77;color:#ffe0bb}
+nav,.links,.tools{display:flex;gap:7px;flex-wrap:wrap}nav{margin:20px 0}nav button{flex:1;padding:9px 0}
+.links{margin:12px 0;font-size:13px}.links a:first-child{color:#edc19c}
+.tools{position:absolute;bottom:16px;right:16px;background:#111915e6;padding:5px;border-radius:6px;font-size:13px}
+.north{position:absolute;top:16px;left:16px;font:13px monospace;background:#0c1716c9;padding:8px 12px;border-radius:5px;pointer-events:none}
+dl{display:grid;grid-template-columns:1fr 1fr;border:1px solid #43534a;border-radius:5px;background:#43534a;gap:1px;overflow:hidden}
+dl div{padding:9px;background:#19221f;min-height:72px}dd{margin:0;font-size:13px}footer{margin-top:19px;color:#96a399;font-size:12px}
+footer a{padding:0;border:0;text-decoration:underline;text-underline-offset:4px}#scene{display:block;overflow:hidden;padding:0;background:#1b211c}
+#scene img{display:block;width:100%;aspect-ratio:2.65;object-fit:cover}#scene span{display:block;padding:6px 12px;font-size:13px}
+@media(max-width:820px){main{display:flex;flex-direction:column}section{position:relative;height:auto;aspect-ratio:1;width:100%}figure{width:100%}
+aside{width:100%;padding:15px}nav{margin:12px 0}h1{font-size:21px;margin:3px 0}h2{font-size:19px}#scene img{aspect-ratio:16/7}.tools{bottom:5px;right:5px}}
+
+a.back-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:8px 12px;min-height:36px;border-radius:6px;background:#f9e7d6;border:1px solid #f9e7d6;color:#36251c;font:600 13px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;text-decoration:none;pointer-events:auto}
+a.back-link::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+a.back-link:hover,a.back-link:focus-visible{color:#271409;background:#ffd0a8;border-color:#ffd0a8;outline:2px solid #ba622d;outline-offset:2px}
+section>.back-link{position:absolute;top:13px;right:13px;z-index:2;box-shadow:0 2px 8px #0004}
+</style>
+<script defer src="../navigation.js"></script>
+<main>
+<section><figure id="frame"><img id="plan" alt="图书馆楼层切面" draggable="false"></figure><a class="back-link" href="../map.html#02">返回上一级</a>
+<div class="north">N ↑　北</div>
+<div class="tools"><button id="dec" aria-label="缩小">−</button><button id="fit">复位</button><button id="inc" aria-label="放大">＋</button></div></section>
+<aside><small>NEU　/　HUNNAN LIBRARY</small><h1>图书馆 · 五层切面</h1>
+<nav aria-label="选择楼层"></nav>
+<div aria-live="polite"><h2 id="title"></h2><p id="note"></p><dl id="zones"></dl></div>
+<a id="scene" href="gallery.html#23"><img id="thumb" alt="对应楼层的室内机位"><span id="caption"></span></a>
+<div class="links"><a href="gallery.html">室内影集</a><a href="panorama.html">中庭环视</a></div>
+<footer>切面取自模型各层地面以上约 2.34 米。楼梯与中庭开口可以看到下层。滚轮缩放、拖动平移，数字键 1–5 切换楼层。<br>
+分区参照 <a href="https://www.lib.neu.edu.cn/page/jygz/zn/gcdt/">东北大学图书馆导览</a>，陈设和部分隔墙为推估。</footer>
+</aside>
+</main>
+<script>
+const data=[
+ ['双向入口与报告厅','南北门厅沿中轴展开。双跑大台阶通向二层，两侧为交流、展示和阅览空间。',['咖啡书吧','展示交流区','阅览区','教师研修室'],26,'南门大台阶'],
+ ['中央大厅与共享空间','入口大台阶在此汇合。两座端部平台、东西幕墙和顶部采光梁从这里向上展开。',['信息共享空间','多媒体与创客','阅览区','期刊与报纸阅览'],23,'二层中央大厅'],
+ ['社会科学藏阅区','中庭两端是较宽的读书平台。沿栏长桌、窗边卡座和书库分布在砖墙洞口两侧。',['中文社科 · I–K','中文社科 · G–I','中文社科 · A–D','中文社科 · D、E、G'],24,'三层窗边卡座'],
+ ['科学技术藏阅区','东西两座较窄的连桥连接南北两翼。可对照三层，观察中庭两端的退台。',['经济管理图书','科技图书 · TQ–Z','科技图书 · N–TN','科技图书 · TP'],25,'四层双面书架'],
+ ['专题阅览与研修','北侧布置古籍阅览与东大文库，南侧为办公室与分间研修室。外文区按导览标识呈现。',['外文图书与古籍阅览','科技图书与东大文库','社科图书与综合办公室','社科、科技与研修室'],27,'五层阅览区']
+];
+const el=id=>document.getElementById(id),nav=document.querySelector('nav'),frame=el('frame');
+let level=2,scale=1,x=0,y=0,drag;
+function redraw(){
+ const limit=frame.clientWidth*(scale-1)/2,clamp=n=>Math.min(limit,Math.max(-limit,n));x=clamp(x);y=clamp(y);
+ el('plan').style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+ frame.style.cursor=scale>1?'grab':'zoom-in';
+}
+function zoom(s,px=0,py=0){
+ let t=Math.min(6,Math.max(1,s));x=px-(px-x)*t/scale;y=py-(py-y)*t/scale;scale=t;redraw()
+}
+function show(i){
+ level=Math.min(5,Math.max(1,i||2));const [title,note,zones,idx,caption]=data[level-1];
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',level===j+1));
+ el('title').textContent=title;el('note').textContent=note;
+ const url='views/floor'+level+'.jpg';
+ el('plan').src=url;el('plan').alt=level+' 层 · '+title;
+ el('scene').href='gallery.html#'+idx;el('thumb').src='views/thumb-'+idx+'.jpg';el('caption').textContent=idx+'　'+caption+'　↗';
+ el('zones').innerHTML=zones.map((t,j)=>'<div><dt>'+['D · 西北','C · 东北','A · 西南','B · 东南'][j]+'</dt><dd>'+t+'</dd></div>').join('');
+ try{history.replaceState(null,'','#'+level)}catch(e){location.hash=level}
+}
+data.forEach((r,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'F';b.onclick=()=>show(i+1);nav.append(b)});
+frame.onwheel=e=>{e.preventDefault();const a=frame.getBoundingClientRect();zoom(scale*Math.exp(-e.deltaY*.002),e.clientX-a.x-a.width/2,e.clientY-a.y-a.height/2)};
+frame.onpointerdown=e=>{drag=[e.clientX-x,e.clientY-y,e.clientX,e.clientY];frame.setPointerCapture(e.pointerId)};
+frame.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];redraw()}};
+frame.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[2],e.clientY-drag[3])<4){const a=frame.getBoundingClientRect();zoom(scale===1?2.5:1,e.clientX-a.x-a.width/2,e.clientY-a.y-a.height/2)}drag=null};
+frame.onpointercancel=()=>drag=null;
+el('inc').onclick=()=>zoom(scale*1.5);el('dec').onclick=()=>zoom(scale/1.5);el('fit').onclick=()=>zoom(1);
+window.onresize=redraw;window.onkeydown=e=>{if(/^[1-5]$/.test(e.key))show(+e.key);if(e.key==='ArrowRight')show(level+1);if(e.key==='ArrowLeft')show(level-1)};
+window.onhashchange=()=>show(parseInt(location.hash.slice(1),10));window.onhashchange();
+</script></html>

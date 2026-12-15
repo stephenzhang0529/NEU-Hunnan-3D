@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南区 · 屋顶核对</title>
+<style>
+*{box-sizing:border-box}body{background:#101715;color:#f6f2ec;margin:0;font:14px/1.7 "Noto Sans CJK SC",sans-serif}
+button,a{color:inherit;border:1px solid #475450;text-decoration:none;background:transparent;border-radius:5px;font:inherit;cursor:pointer;padding:6px 11px}
+a:hover,button:hover,button[aria-pressed=true]{border-color:#c78e6a;background:#4c3324;color:#ffd4b5}
+main{max-width:1640px;min-height:100dvh;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:18px}
+section{display:grid;background:#0b110e;position:sticky;top:0;height:100dvh;place-items:center}
+figure{width:min(100%,115.15dvh);aspect-ratio:152/132;position:relative;margin:0;overflow:hidden}
+#photo{display:block;width:100%;height:100%}
+#marks button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:24px;height:24px;border:1px solid #faf4e9;background:#142e2fe8;color:#fff;font:12px monospace;box-shadow:0 2px 7px #0006}
+#marks button[aria-pressed=true]{background:#ba511e;outline:2px solid #fff7;outline-offset:4px;z-index:1}
+#marks button:hover{background:#c86738}#north,#toggle,#ruler{position:absolute;padding:7px 10px;top:13px;left:13px;background:#10221edd;font:12px/1.4 monospace;border-radius:4px}
+#toggle{top:auto;left:auto;bottom:14px;right:14px}#ruler{top:auto;bottom:14px;width:13.1579%;text-align:center;white-space:nowrap;border:1px solid white;border-top:none;padding:3px 0}
+aside{align-self:center;padding:20px 20px 20px 0}
+h1,h2{font:500 25px/1.45 "Noto Serif CJK SC","Songti SC",serif;margin:6px 0 14px}
+h2{font-size:18px;margin:5px 0}p{color:#bbc5c0;margin:12px 0;font-size:13px}small,.num{font:12px/1.45 monospace;letter-spacing:.1em;color:#e9ac83}
+nav,#actions,#tabs{display:flex;gap:7px;flex-wrap:wrap}#tabs button{flex:1}nav{margin:13px 0}
+nav button{font-size:12px;flex:1 0 45%;text-align:left;padding:5px 8px}
+#read{padding:14px;background:#192420;border-radius:4px;border-left:2px solid #de9769}#read p{margin:0}
+#actions{font-size:13px}#actions a:first-child{color:#eeb388}footer,footer a{font-size:12px;color:#9ca9a3}
+footer a{padding:0;border:none;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:840px){main{display:block}section{height:auto;position:relative}aside{padding:15px}#marks button{width:19px;height:19px;font-size:10px}
+h1{font-size:21px;margin:3px 0 10px}nav button{flex:1 0 28%}#read{margin-top:10px}#toggle,#north,#ruler{font-size:11px}}
+
+a.back-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:8px 12px;min-height:36px;border-radius:6px;background:#f9e7d6;border:1px solid #f9e7d6;color:#36251c;font:600 13px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;text-decoration:none;pointer-events:auto}
+a.back-link::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+a.back-link:hover,a.back-link:focus-visible{color:#271409;background:#ffd0a8;border-color:#ffd0a8;outline:2px solid #ba622d;outline-offset:2px}
+section>.back-link{position:absolute;top:13px;right:13px;z-index:2;box-shadow:0 2px 8px #0004}
+</style>
+<script defer src="navigation.js"></script>
+<main>
+<section><figure>
+<img id="photo" alt="屋顶正射图"><div id="marks"></div><div id="north">N ↑　/　模型正射</div><div id="ruler">20 m</div>
+<button id="toggle">隐藏标记</button>
+</figure><a class="back-link" href="map.html#01">返回上一级</a></section>
+<aside>
+<small>NEU　/　HUNNAN CAMPUS</small><h1>南区 · 屋顶核对</h1>
+<div id="tabs"><button id="teaching">一号教学楼</button><button id="centre">学生活动中心</button></div>
+<p id="intro"></p>
+<div id="read" aria-live="polite"><small id="number"></small><h2 id="point"></h2><p id="profile"></p></div>
+<nav aria-label="屋面取样点"></nav>
+<div id="actions"><a id="camera">西北俯瞰</a><a id="full">放大查看</a><a id="ref" target="_blank" rel="noopener">同范围卫星影像 ↗</a><a id="back">地图定位</a></div>
+<p>取样点由卫星影像人工判读。高度来自 Blender 模型的垂直射线检测，可能落在压顶、钢梁或屋面构件上。影像的投影偏移和拍摄年份会影响对照。</p>
+<footer>取景范围约 152 × 132 米。参考 <a href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer">Esri World Imagery</a> 和 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。卫星影像链接需要联网。</footer>
+</aside></main>
+<script>
+const probes={"29": [{"pixel": [124, 126], "xy": [83.0, -94.5], "height": 23.759, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [179, 140], "xy": [96.75, -98.0], "height": 20.869, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [240, 137], "xy": [112.0, -97.25], "height": 22.059, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [281, 132], "xy": [122.25, -96.0], "height": 22.809, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [247, 210], "xy": [113.75, -115.5], "height": 20.919, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [303, 211], "xy": [127.75, -115.75], "height": 20.919, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [364, 206], "xy": [143.0, -114.5], "height": 20.159, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [123, 208], "xy": [82.75, -115.0], "height": 23.419, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [125, 272], "xy": [83.25, -131.0], "height": 24.809, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [190, 306], "xy": [99.5, -139.5], "height": 20.149, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [470, 227], "xy": [169.5, -119.75], "height": 25.401, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}, {"pixel": [256, 388], "xy": [116.0, -160.0], "height": 25.401, "object": "一号教学楼 · 切角教室、十组折板屋脊和六层"}], "30": [{"pixel": [248, 132], "xy": [-63.0, -206.0], "height": 15.751, "object": "学生中心 · 分级屋面、露台、四格天窗与西北"}, {"pixel": [433, 200], "xy": [-16.75, -223.0], "height": 19.751, "object": "学生中心 · 分级屋面、露台、四格天窗与西北"}, {"pixel": [277, 379], "xy": [-55.75, -267.75], "height": 27.001, "object": "学生中心 · 分级屋面、露台、四格天窗与西北"}, {"pixel": [204, 215], "xy": [-74.0, -226.75], "height": 7.731, "object": "学生中心 · 分级屋面、露台、四格天窗与西北"}, {"pixel": [102, 138], "xy": [-99.5, -207.5], "height": 7.719, "object": "学生中心 · 分级屋面、露台、四格天窗与西北"}]}, urls={"29": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=13738912.788,5108559.795,13739116.164,5108736.411&bboxSR=3857&imageSR=3857&size=608,528&format=jpg&f=image", "30": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=13738676.203,5108412.273,13738879.579,5108588.889&bboxSR=3857&imageSR=3857&size=608,528&format=jpg&f=image"};
+const el=id=>document.getElementById(id),nav=document.querySelector('nav'),marks=el('marks');
+const tags={29:['西北单元','北排第二组','北排第三组','北排第四组','中排西组','中排中组','中排东组','西排北组','西排南组','西南短屋脊','东教学翼','南教学翼'],30:['北翼','东侧大厅','南侧主楼','中部露台','西北连廊区']};
+function focusPoint(i,j){
+ const t=probes[i][j];
+ el('point').textContent=tags[i][j]+'　·　'+t.height.toFixed(2)+' m';
+ el('number').textContent=String(j+1).padStart(2,'0')+'　/　模型标高';
+ el('profile').textContent=i===29?(j<7?'屋脊沿南北方向展开，坡面在转角处切折。':j<10?'此处屋脊转为东西向，和北排的屋脊近乎垂直。':'南、东两条教学翼组成折尺形的六层体量。'):['三层北翼沿露台转折，与东厅之间留有收边。','东厅的四层体量高于北翼，浅灰屋面从南侧主楼退开。','五层南楼横贯东西，屋面加设设备与端部出屋面构件。','低层屋面有天窗与活动平台。铺装及绿地位置参考公示效果图推估。','西北角是通透桁架。该点从梁间穿过，落在下方平台。'][j];
+ for(const group of [nav,marks]) [...group.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+}
+function show(i){
+ const t=i===29,p=probes[i];
+ el('photo').src='views/'+i+'.jpg';el('intro').textContent=t?'北侧和西侧的十组坡顶对应切角教室。选择编号可查看该点的模型标高。':'规划公示总尺寸为 105.24 × 74.64 米。南楼、东厅、北翼和一层平台采用不同标高。';
+ el('photo').alt=(t?'一号教学楼':'学生活动中心')+'模型俯视图';el('camera').href='gallery.html#'+(i+2);el('full').href='gallery.html#'+i;
+ el('back').href='map.html#'+(t?'12':'14');el('ref').href=urls[i];
+ el('teaching').setAttribute('aria-pressed',t);el('centre').setAttribute('aria-pressed',!t);
+ marks.replaceChildren();nav.replaceChildren();p.forEach(({pixel:[u,v]},j)=>{
+ const m=document.createElement('button'),b=document.createElement('button');m.title=tags[i][j];m.textContent=j+1;m.style.left=u/608*100+'%';m.style.top=v/528*100+'%';
+ b.innerHTML='<span class="num">'+String(j+1).padStart(2,'0')+'</span>　'+tags[i][j];
+ m.onclick=b.onclick=()=>focusPoint(i,j);nav.append(b);marks.append(m)
+ });focusPoint(i,0);
+ try{history.replaceState(null,'','#'+i)}catch(e){location.hash=i}
+}
+el('teaching').onclick=()=>show(29);el('centre').onclick=()=>show(30);
+el('toggle').onclick=()=>{marks.hidden=!marks.hidden;el('toggle').textContent=marks.hidden?'显示标记':'隐藏标记'};
+window.onhashchange=()=>show(location.hash==='#30'?30:29);window.onhashchange()
+</script></html>

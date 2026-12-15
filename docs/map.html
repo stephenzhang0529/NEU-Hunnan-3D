@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东北大学 · 浑南校区总图</title>
+<style>
+:root {
+  --ink:#182f2d; --muted:#637470; --line:#e1e5e1; --accent:#b84425; --paper:#fafbf8;
+  --serif:"Songti SC","Noto Serif CJK SC",serif;
+  color:var(--ink); background:var(--paper); font:14px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+* {box-sizing:border-box}
+body,figure,h1,h2,p {margin:0}
+a {text-decoration:none; color:inherit}
+button,input,select {font:inherit; color:inherit}
+button {border:0; background:none; cursor:pointer; padding:0}
+button:disabled {opacity:.36; cursor:default}
+:focus-visible {outline:3px solid #ec8553; outline-offset:2px}
+[hidden] {display:none!important}
+svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.brand,.actions,.actions>*,h2,.heading,.stepper,#links a,#links button,dialog footer {display:flex; align-items:center}
+main {display:grid; grid-template-columns:clamp(244px,18.5vw,300px) minmax(0,1fr) clamp(330px,26vw,450px); height:100vh; height:100dvh}
+.directory,.index,aside {min-height:0; display:flex; flex-direction:column}
+.directory {padding:0 15px 12px}
+.brand {gap:10px; padding:18px 3px; border-bottom:1px solid var(--line)}
+.brand svg {color:var(--accent); width:40px; height:38px}
+h1 {font:700 17px/1.35 var(--serif); letter-spacing:.025em}
+.brand small {display:block; margin-top:4px; font:600 9px/1.2 Arial,sans-serif; letter-spacing:.15em; color:var(--muted)}
+.actions {flex-direction:column; gap:14px; margin-top:16px}
+.actions>* {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:1.9;
+  border-radius:9px; background:#233e38; color:white; padding:16px 18px;
+  text-align:left; align-items:flex-end; justify-content:space-between;
+}
+.actions img,.actions>*:after {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1}
+.actions>*:after {content:""; background:linear-gradient(transparent 25%,rgb(6 24 21 / .88))}
+.actions span {font-weight:600; font-size:17px}
+.actions small {display:block; font-size:12px; font-weight:400; margin-top:3px; color:#f3f5ef}
+.actions svg {margin-bottom:4px; width:22px; height:22px}
+.actions>*:hover img {filter:brightness(1.15)}
+#links a:hover,#links button:hover {color:var(--accent)}
+.index {padding-top:15px; flex:1}
+h2 {font-size:15px; letter-spacing:.05em; justify-content:space-between}
+.index h2 {padding:0 9px}
+#count {color:var(--muted); font:12px monospace; letter-spacing:0}
+.search {display:flex; align-items:center; gap:8px; background:#eef1ed; border:1px solid transparent; margin:14px 4px; padding:8px 10px; border-radius:6px; color:var(--muted)}
+.search:focus-within {border-color:#789690}
+input {width:100%; min-width:0; padding:0; border:0; outline:none!important; font-size:13px; color:var(--ink); background:transparent}
+nav,aside {overflow-y:auto; scrollbar-width:thin; scrollbar-color:#c3cdc7 transparent}
+nav {flex:1; display:flex; flex-direction:column; padding:2px 3px; gap:1px}
+nav button {display:flex; align-items:center; text-align:left; gap:14px; flex:1 0 26px; max-height:45px; border-radius:6px; padding:0 10px; font-size:14px}
+nav b {color:#778681; font:12px monospace}
+nav button:hover {background:#eaf0ea}
+nav .selected,nav .selected:hover {background:#f8e8df; color:#a6381b; font-weight:600}
+nav .selected b {color:inherit}
+nav .selected:after {content:""; margin-left:auto; width:6px; height:6px; border-top:1.5px solid; border-right:1.5px solid; transform:rotate(45deg)}
+#empty {font-size:13px; text-align:center; color:var(--muted); margin:12px 0 auto}
+#picker {display:none}
+/* The map spans 1,000 × 1,190 model metres. Only the image plane scales. */
+.map {
+  position:relative; isolation:isolate; overflow:hidden; user-select:none; color:white;
+  background-color:#182725;
+  background-image:linear-gradient(#c3d5cd0a 1px,transparent 1px),linear-gradient(90deg,#c3d5cd0a 1px,transparent 1px);
+  background-size:32px 32px; background-position:center;
+}
+figure {position:absolute; top:0; left:0; box-shadow:0 6px 30px #0004}
+figure img {width:100%; height:100%; display:block; pointer-events:none}
+.map.zoomed {cursor:grab; touch-action:none}
+.map.dragging {cursor:grabbing}
+.pin {
+  position:absolute; translate:-50% -50%; border-radius:50%; width:27px; height:27px;
+  background:#142e2dec; border:1.5px solid white; box-shadow:0 2px 6px #0007; font:bold 12px/1 monospace;
+}
+.pin.selected,.pin:hover,.pin:focus-visible {z-index:1; background:#ce4825; box-shadow:0 0 0 4px #f9e2ce69,0 2px 8px #0007}
+.pin.selected:before {
+  content:attr(aria-label); position:absolute; bottom:calc(100% + 10px); left:50%; translate:-50% 0;
+  background:var(--paper); color:var(--ink); font:600 13px/1.5 sans-serif; white-space:nowrap;
+  padding:6px 11px; border-radius:5px; pointer-events:none; box-shadow:0 3px 10px #0004;
+}
+.pin.west:before {left:-4px; translate:none}
+.pin.east:before {left:auto; right:-4px; translate:none}
+.pin.selected:after {content:""; position:absolute; left:50%; translate:-50% 0; bottom:calc(100% + 4px); border:6px solid transparent; border-top-color:var(--paper); border-bottom:0; pointer-events:none}
+.pin.below:before {top:calc(100% + 10px); bottom:auto}
+.pin.below:after {top:calc(100% + 4px); bottom:auto; rotate:180deg}
+.compass,#scale,.tools {position:absolute; z-index:2; cursor:auto}
+.compass {top:18px; left:19px; text-align:center; font:600 13px Arial; text-shadow:0 1px 4px #000; pointer-events:none}
+.compass svg {display:block; margin:5px auto; height:32px; width:24px; filter:drop-shadow(0 1px 3px #0008)}
+#scale {bottom:21px; left:20px; text-align:center; font:12px/2 monospace; text-shadow:0 1px 3px black; pointer-events:none}
+#scale:after {display:block; content:""; height:5px; border:solid white; border-width:0 1.5px 2px; filter:drop-shadow(0 1px 2px #0009)}
+.tools {bottom:20px; right:16px; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); padding:2px 4px; border-radius:8px; box-shadow:0 2px 10px #0003}
+.tools button,.stepper button,dialog button {width:34px; height:38px; display:grid; place-items:center}
+.tools button+button {border-top:1px solid var(--line)}
+.tools button:enabled:hover,.stepper button:hover {color:var(--accent)}
+/* Place information and camera views */
+aside {padding:25px clamp(20px,1.8vw,32px) 18px; gap:18px}
+aside>* {flex:none}
+.heading {justify-content:space-between; gap:6px}
+#current {justify-content:flex-start; letter-spacing:0; gap:11px; font:700 24px/1.45 var(--serif)}
+#current b {font:600 16px monospace; color:var(--accent)}
+#current.long {font-size:17px}
+.stepper {gap:6px}
+.stepper button {width:30px; height:30px; border:1px solid #d7deda; border-radius:50%}
+#image {position:relative; display:block; margin-top:15px; border-radius:9px; overflow:hidden; background:#e6ebe5}
+#thumb {width:100%; aspect-ratio:16/9; display:block; object-fit:cover}
+#thumb.ortho {object-fit:contain; aspect-ratio:1.22}
+#image span {position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:6px; border-radius:5px; font-size:12px; color:white; background:#10201ed9; padding:6px 10px}
+#image svg {width:15px; height:15px}
+#description {color:#52645f; font-size:14px; line-height:1.8; margin-top:12px}
+#related {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+#related.dense {grid-template-columns:repeat(3,1fr)}
+#related a {display:block; min-width:0; font-size:13px}
+#related img {display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; margin-bottom:5px}
+#related a:hover,#image:hover span {color:var(--accent)}
+#image:hover span {background:white}
+#related a:hover img {outline:2px solid var(--accent)}
+#more h2 {margin-bottom:12px}
+#links {display:grid; grid-template-columns:1fr 1fr; gap:0 16px; border-top:1px solid var(--line); padding-top:8px}
+#links a,#links button {justify-content:space-between; font-size:13px; font-weight:500; padding:8px 0}
+#links a:after {content:"↗"; color:#718681; font-family:sans-serif}
+#links button:after {content:"⤢"; color:#718681}
+.note {margin-top:auto; color:var(--muted); font-size:11px; line-height:1.8}
+.note a {text-decoration:underline; text-underline-offset:2px}
+dialog {width:100%; height:100%; max-width:none; max-height:none; border:0; padding:0; color:#fff; background:#0b1414fa}
+dialog[open] {display:grid; grid-template-rows:1fr auto}
+dialog img {min-height:0; width:100%; height:100%; object-fit:contain; position:absolute; inset:0}
+#stage {position:relative; min-height:0}
+dialog footer {justify-content:center; padding:12px; gap:18px}
+#caption {text-align:center; min-width:min(330px,50vw); font-size:14px}
+dialog button {background:#152523e8; border:1px solid #fff4; border-radius:6px; width:40px; height:40px; flex:none}
+#close {position:absolute; top:14px; right:14px}
+#return {position:absolute; top:14px; left:14px; width:auto; padding:8px 12px; background:#f9e7d6; color:#36251c; font-weight:600}
+#return:hover {background:#ffd0a8}
+dialog button:hover {background:#32504c}
+@media(max-height:890px) and (min-width:761px) {
+  .directory {padding:0 11px 8px}
+  .brand {padding:8px 4px}
+  .index {padding-top:8px}
+  .search {margin:7px 4px; padding-block:6px}
+  nav {gap:0}
+  nav button {flex-basis:22px; font-size:13px}
+  aside {padding:16px 22px 12px; gap:14px}
+  #related {gap:9px 12px}
+}
+@media(max-width:1090px) {
+  main {grid-template-columns:minmax(0,1fr) 325px; grid-template-rows:auto minmax(0,1fr)}
+  .directory {grid-column:1/-1; padding:0 18px; border-bottom:1px solid var(--line)}
+  .brand {border:none; padding:12px 0}
+  .index {display:none}
+  #current {display:none}
+  #picker {display:block; flex:1; min-width:0; border:1px solid #ced8d1; border-radius:6px; background:white; padding:9px}
+  aside {gap:14px}
+}
+@media(max-width:760px) {
+  .directory {padding:0 12px}
+  .actions {gap:9px}
+  .actions>* {aspect-ratio:auto; min-height:90px; padding:12px 16px}
+  .actions>*:after {background:linear-gradient(90deg,#0a211fbf,#0a211f33 75%,#0a211f88)}
+  .actions span {font-size:16px}
+  header {display:block}
+  .brand {gap:8px; padding:9px 0}
+  .brand svg {width:34px}
+  h1 {font-size:16px}
+  .brand small {font-size:8px; letter-spacing:.12em}
+  main {display:flex; flex-direction:column; height:auto}
+  .map {height:min(120vw,65svh); min-height:310px}
+  .pin {width:22px; height:22px; font-size:10px}
+  .tools {right:9px; bottom:9px; padding:2px; flex-direction:row}
+  .tools button {height:34px; width:36px}
+  .tools button+button {border-top:0; border-left:1px solid var(--line)}
+  .compass {top:10px; left:10px}
+  #scale {left:12px; bottom:13px}
+  aside {padding:16px max(18px,calc((100vw - 520px)/2)) 24px; overflow:visible}
+  #picker {font-size:16px}
+  .stepper button {width:36px; height:36px}
+  #links a,#links button {min-height:42px}
+}
+@media(max-width:370px) {
+  .brand svg {display:none}
+  .pin {width:19px; height:19px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="directory">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 56 44" aria-hidden="true" stroke-width="2">
+      <path d="M2 39h52M5 37V10l18-4v31m10 0V6l18 4v27M23 12h10M23 30h10M28 16v10M11 14v4m6-5v4m-6 6v4m6-5v4m-6 5v5m6-5v5m22-23v4m6-3v4m-6 4v4m6-3v4m-6 4v5m6-5v5"/>
+    </svg>
+    <div><h1>东北大学 · 浑南校区</h1><small>HUNNAN CAMPUS MAP</small></div>
+  </div>
+</header>
+  <section class="index" aria-label="地点索引">
+    <h2>地点索引 <span id="count"></span></h2>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" placeholder="搜索地点或编号" aria-label="搜索地点或编号">
+    </label>
+    <p id="empty" hidden>未找到相关地点</p>
+    <nav aria-label="校园地点"></nav>
+  </section>
+</div>
+  <section class="map" aria-label="浑南校区模型总图">
+    <figure><img src="views/site-plan.webp" srcset="views/site-small.webp 1000w, views/site-plan.webp 2000w" sizes="(max-width:760px) 100vw, 1200px" alt="东北大学浑南校区北向正射总图" draggable="false"></figure>
+    <div class="compass" aria-label="上北">N<svg viewBox="0 0 24 32" stroke-width="1"><path d="M12 1 2 30l10-7z" fill="white"/><path d="M12 1 22 30l-10-7z" fill="#223735"/></svg></div>
+    <div id="scale"></div>
+    <div class="tools">
+      <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+      <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+      <button id="fit" title="显示全校" aria-label="显示全校"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+    </div>
+  </section>
+  <aside aria-label="地点详情">
+    <section>
+      <div class="heading">
+        <h2 id="current" aria-live="polite"></h2>
+        <select id="picker" aria-label="选择校园地点"></select>
+        <div class="stepper">
+          <button id="prev" aria-label="上一地点"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="next" aria-label="下一地点"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="actions" hidden>
+        <a id="plan" href="site-plan.jpg" download="东北大学浑南校区高清总图.jpg" aria-label="下载高清总图">
+          <img src="views/thumb-03.jpg" alt="">
+          <span>高清总图<small>下载 JPG · 5000 × 5950 · 13.8 MB</small></span>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        </a>
+        <button id="album" aria-label="校园影集">
+          <img src="views/thumb-01.jpg" alt="">
+          <span>校园影集<small>46 个机位</small></span>
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-4 3 2 5-5 5 5"/></svg>
+        </button>
+        <a class="tour" href="panorama.html" aria-label="360° 环视">
+          <img src="views/thumb-05.jpg" alt="">
+          <span>360° 环视<small>南广场上空</small></span>
+          <svg viewBox="0 0 24 24"><path d="M3 5q9 4 18 0v14q-9-4-18 0zM6 14l3-3 3 3 3-4 3 4"/></svg>
+        </a>
+      </div>
+      <a id="image"><img id="thumb" alt=""><span><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-7 7M10 21H3v-7m0 7 7-7"/></svg>查看大图</span></a>
+      <p id="description"></p>
+    </section>
+    <section id="more"><h2>相关视角</h2><div id="related"></div></section>
+    <div id="links"></div>
+    <p class="note">模型依据公开资料重建，部分楼栋和道路为推估。<br>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+  </aside>
+</main>
+<dialog aria-labelledby="caption">
+  <div id="stage">
+    <img id="photo" alt="">
+    <button type="button" id="return">← 返回上一级</button>
+    <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <footer>
+    <button id="back" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <p id="caption" aria-live="polite"></p>
+    <button id="forward" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </footer>
+</dialog>
+<script>
+'use strict';
+const qs = selector => document.querySelector(selector);
+const num = n => String(n).padStart(2,'0');
+
+// Keep the point order stable for links from other campus pages.
+// Name, model X/Y (metres), main camera, survey zone, description, extra views.
+const pts = [
+  ['校园地图',0,0],
+  ['图书馆',34,200,1,7,'图书馆位于校园中轴线上。南广场的弧形步道通向红砖立面，玻璃中庭连接两翼。',[[46,'南广场'],[4,'东立面'],[9,'红砖细节'],[19,'南门铺地'],[5,'中轴俯瞰'],[21,'馆内中庭']]],
+  ['东门',416,200,2,0,'东门面向白塔一街，沿东西向主路向西可望见图书馆的玻璃中庭。',[[4,'图书馆东立面'],[3,'校园全景']]],
+  ['建筑学馆',-136,302,40,5,'两座楼体斜向交接，围合出内院和水庭。俯视可见屋顶的楔形天窗。',[[43,'双院俯瞰'],[44,'水庭与通廊'],[45,'天窗下']]],
+  ['信息学馆',194,299,5,8,'信息学馆位于图书馆东北侧，两座内院错落排列。',[[3,'校园全景']]],
+  ['文管学馆',-130,108,41,6,'西院以弧形转角临路，东院向西开口，斜向连廊连接两院。',[[8,'外立面'],[35,'屋面机组'],[10,'砖肋转角']]],
+  ['生命学馆',197,111,5,9,'生命学馆位于图书馆东南侧，两座开口庭院由连续的回廊围合。',[[3,'校园全景']]],
+  ['北门',34,450,3,0,'北门位于校园中轴线北端，向南依次经过教学区、图书馆和南广场。',[[5,'中轴俯瞰'],[1,'图书馆']]],
+  ['风雨操场',-204,471,17,4,'风雨操场位于校园西北部，入口一侧可见折面金属外墙和斜切的采光带。',[[18,'室外球场'],[6,'体育区全貌']]],
+  ['室外球场',-345,317,18,4,'室外球场位于田径场北侧，球场四周设有绿色围网。',[[17,'风雨操场'],[6,'体育区全貌']]],
+  ['田径场',-345,43,6,3,'田径场沿校园西侧布置，白色围网沿跑道外缘绕至西看台背后。',[[11,'西看台'],[14,'夜场'],[18,'球场围网']]],
+  ['一号教学楼',128,-129,29,12,'十组坡屋面沿北侧和西侧排列，南侧和东侧的教学楼围合出内院。',[[31,'西北俯瞰'],[7,'南区全景']]],
+  ['生活服务中心',-220,-112,39,14,'生活服务中心位于田径场东南侧，四排折板屋面长短不一。',[[42,'北立面'],[7,'生活区']]],
+  ['学生活动中心',-49,-239,30,13,'中轴水系西侧的学生活动中心由南楼、东厅、北翼和低层露台组成。',[[32,'西北俯瞰'],[7,'南区全景']]],
+  ['西侧宿舍',-367,-211,7,15,'西侧宿舍靠近小西门，步道穿过楼间庭院，向东通往生活服务中心。',[[42,'生活服务中心'],[34,'小西门']]],
+  ['东侧宿舍',275,-235,7,16,'东侧宿舍位于一号教学楼东南侧，数座院落沿校园外环路排列。',[[31,'一号教学楼'],[20,'小南湖']]],
+  ['小南湖',44,-392,20,18,'沿校园中轴水系向南便是小南湖，弧形湖岸边分布着芦苇和树木。',[[16,'石拱桥']]],
+  ['西看台',-403,43,12,3,'九跨白色膜结构覆盖看台中部，两侧为露天坐席。',[[11,'看台全貌'],[13,'棚下结构'],[14,'夜场'],[15,'前排坐席']]],
+  ['石拱桥',31.89,-179.62,16,11,'石拱桥横跨校园中轴水系，连接学生活动中心与一号教学楼所在的两岸。',[[20,'小南湖']]],
+  ['西门',-410.9,204.04,33,1,'西门面向沈营大街，三孔红砖门楼位于西看台北侧。',[[34,'小西门'],[11,'西看台']]],
+  ['小西门',-448.87,-165.71,34,2,'小西门位于西侧宿舍之间，连接沈营大街和宿舍区步道。',[[33,'西门'],[7,'生活区']]],
+  ['1 号综合实验楼 B 座',395.35,330.66,36,10,'模型依据公示方案重建，西翼八层、东翼六层，中部退台朝向南侧入口广场。',[[37,'主入口'],[38,'北向正射']]]
+];
+const titles = [
+  '图书馆南广场','东门','校园全景','图书馆东立面','教学区中轴','田径场与球场群','生活区','文管学馆','图书馆红砖细部','文管学馆砖肋转角',
+  '西看台全貌','西看台南侧','棚下结构','西看台夜场','前排通道','石拱桥','风雨操场','室外球场','图书馆南门铺地','小南湖',
+  '图书馆中庭','临空阅览台','中央大厅','窗边卡座','四层书库','南门入口','五层阅览区','报告厅','一号教学楼','学生活动中心',
+  '一号教学楼西北俯瞰','学生活动中心西北俯瞰','西门','小西门','文管学馆屋面','综合实验楼 B 座','B 座主入口','B 座北向正射',
+  '生活服务中心','建筑学馆','文管学馆双院','生活服务中心北立面','建筑学馆双院','水庭与通廊','三角天窗下','南广场'
+];
+const folder = id => id >= 21 && id <= 28 ? 'Library/' : '';
+const view = (id, thumb=false) => folder(id)+'views/'+(thumb?'thumb-':'')+num(id)+'.jpg';
+const dialog = qs('dialog');
+let shot;
+function preview(src,title) {
+  qs('#photo').src = src;
+  qs('#photo').alt = title;
+  qs('#caption').textContent = title;
+  qs('#back').hidden = qs('#forward').hidden = !shot;
+  if (!dialog.open) dialog.showModal();
+}
+function showPhoto(id) {
+  shot = (id + titles.length - 1) % titles.length + 1;
+  preview(view(shot),num(shot)+' / '+titles.length+'　'+titles[shot-1]);
+}
+function bindPhoto(link,id) {
+  link.href = 'gallery.html#'+num(id);
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showPhoto(id);
+  };
+}
+qs('#album').onclick = () => showPhoto(1);
+qs('#back').onclick = () => showPhoto(shot-1);
+qs('#forward').onclick = () => showPhoto(shot+1);
+qs('#return').onclick = qs('#close').onclick = () => dialog.close();
+dialog.onkeydown = e => {
+  if (!shot) return;
+  if (e.key === 'ArrowLeft') showPhoto(shot-1);
+  if (e.key === 'ArrowRight') showPhoto(shot+1);
+};
+
+const map = qs('.map'), plane = qs('figure');
+const picker = qs('#picker'), search = qs('input'), nav = qs('nav');
+const pins = [], entries = [];
+let selected = 0, zoom = 1, offsetX = 0, offsetY = 0;
+const clamp = (value,limit) => Math.max(-limit,Math.min(limit,value));
+function fitScale() {
+  const margin = map.clientWidth < 520 ? 10 : 30;
+  return Math.min((map.clientWidth-margin)/1000,(map.clientHeight-margin)/1190);
+}
+function draw() {
+  const scale = fitScale()*zoom, w = 1000*scale, h = 1190*scale;
+  if (zoom > 1 && plane.firstElementChild.srcset) plane.firstElementChild.removeAttribute('srcset');
+  const dx = (map.clientWidth-w)/2, dy = (map.clientHeight-h)/2;
+  offsetX = clamp(offsetX,Math.max(0,-dx));
+  offsetY = clamp(offsetY,Math.max(0,-dy));
+  plane.style.width = w+'px';
+  plane.style.height = h+'px';
+  plane.style.transform = 'translate('+(dx+offsetX)+'px,'+(dy+offsetY)+'px)';
+  const pinY = dy+offsetY+h/2-pts[selected][2]*scale;
+  pins[selected]?.classList.toggle('below',pinY < 60);
+  map.classList.toggle('zoomed',zoom>1);
+  qs('#minus').disabled = zoom === 1;
+  qs('#plus').disabled = zoom === 8;
+  const metres = [200,100,50,20,10,5].find(n => n*scale < 105) || 1;
+  qs('#scale').style.width = metres*scale+'px';
+  qs('#scale').textContent = metres+' m';
+}
+function focusPoint() {
+  const [,x,y] = pts[selected], scale = fitScale()*zoom;
+  offsetX = -x*scale;
+  offsetY = y*scale;
+  draw();
+}
+function magnify(value,anchor) {
+  const next = Math.min(8,Math.max(1,value));
+  const initial = zoom === 1;
+  const ratio = next/zoom;
+  zoom = next;
+  if (!anchor && initial) return focusPoint();
+  const rect = map.getBoundingClientRect();
+  const x = anchor ? anchor.clientX-rect.left-rect.width/2 : 0;
+  const y = anchor ? anchor.clientY-rect.top-rect.height/2 : 0;
+  offsetX = offsetX*ratio+x*(1-ratio);
+  offsetY = offsetY*ratio+y*(1-ratio);
+  draw();
+}
+qs('#plus').onclick = () => magnify(zoom*1.5);
+qs('#minus').onclick = () => magnify(zoom/1.5);
+qs('#fit').onclick = () => magnify(1);
+map.addEventListener('wheel', e => {
+  if (e.ctrlKey || window.matchMedia('(max-width:760px)').matches) return;
+  e.preventDefault();
+  magnify(zoom*Math.pow(1.2,-Math.sign(e.deltaY)),e);
+},{passive:false});
+map.ondblclick = e => {
+  if (!e.target.closest('button')) magnify(zoom*2,e);
+};
+let drag;
+map.onpointerdown = e => {
+  if (zoom === 1 || e.button !== 0 || !e.isPrimary || e.target.closest('button')) return;
+  map.setPointerCapture(e.pointerId);
+  map.classList.add('dragging');
+  drag = {x:e.clientX-offsetX,y:e.clientY-offsetY};
+};
+map.onpointermove = e => {
+  if (!drag || !e.isPrimary) return;
+  offsetX = e.clientX-drag.x;
+  offsetY = e.clientY-drag.y;
+  draw();
+};
+map.onlostpointercapture = () => {
+  drag = null;
+  map.classList.remove('dragging');
+};
+new ResizeObserver(focusPoint).observe(map);
+
+function renderDetails() {
+  const [name,,,id,zone,description,related] = pts[selected];
+  const badge = document.createElement('b');
+  badge.textContent = num(selected+1);
+  qs('#current').replaceChildren(badge,name);
+  qs('#current').classList.toggle('long',name.length>8);
+  const overview = selected === 0;
+  qs('.actions').hidden = !overview;
+  for (const node of document.querySelectorAll('#image,#description,#more,#links')) node.hidden = overview;
+  qs('aside').scrollTop = 0;
+  if (overview) return;
+  qs('#description').textContent = description;
+  bindPhoto(qs('#image'),id);
+  qs('#thumb').src = view(id,true);
+  qs('#thumb').alt = titles[id-1];
+  qs('#thumb').classList.toggle('ortho',[29,30,40,41].includes(id));
+  qs('#related').replaceChildren();
+  qs('#related').classList.toggle('dense',related.length === 3 || related.length > 4);
+  for (const [camera,label] of related) {
+    const link = document.createElement('a'), img = new Image();
+    bindPhoto(link,camera);
+    img.alt = '';
+    img.src = view(camera,true);
+    link.append(img,label);
+    qs('#related').append(link);
+  }
+  const links = qs('#links');
+  links.replaceChildren();
+  function link(href,label) {
+    const detail = href.endsWith('.jpg');
+    const a = document.createElement(detail ? 'button' : 'a');
+    if (detail) {
+      a.onclick = () => {shot = null; preview(href,label)};
+    } else {
+      a.href = href;
+    }
+    a.textContent = label;
+    links.append(a);
+  }
+  if (id === 1) {
+    link('Library/gallery.html','馆内影集');
+    link('Library/panorama.html','中庭环视');
+    link('Library/floors.html','五层切面');
+  }
+  if (id === 29 || id === 30) link('roofs.html#'+id,'屋顶标高');
+  if (id === 6 || id === 12) link('details/06.jpg','围网特写');
+  if (id === 12) link('details/12.jpg','窗洞特写');
+  if (id === 16) link('details/16.jpg','石拱桥特写');
+  if (id === 33) link('details/33.jpg','门楣特写');
+  if (id === 41) link('details/35.jpg','支座特写');
+  link('survey.html#'+zone,'屋顶与道路');
+}
+function filter() {
+  const query = search.value.replace(/\s/g,'').toLowerCase();
+  let count = 0;
+  entries.forEach((entry,i) => {
+    const name = pts[i][0].replace(/\s/g,'').toLowerCase();
+    let matched = 0;
+    for (const char of name) if (char === query[matched]) matched++;
+    entry.hidden = matched < query.length && !num(i+1).includes(query);
+    if (!entry.hidden) count++;
+  });
+  qs('#count').textContent = count+' 项';
+  qs('#empty').hidden = count !== 0;
+}
+function activate(index,fromPin=false) {
+  selected = (index + pts.length) % pts.length;
+  if (selected === 0) zoom = 1;
+  if (entries[selected].hidden) {
+    search.value = '';
+    filter();
+  }
+  entries.forEach((entry,i) => {
+    for (const button of [entry,pins[i]]) {
+      if (!button) continue;
+      button.classList.toggle('selected',i === selected);
+      button.setAttribute('aria-pressed',i === selected);
+    }
+  });
+  const active = entries[selected];
+  if (nav.clientHeight) active.scrollIntoView({block:'nearest'});
+  picker.value = selected;
+  if (fromPin) draw();
+  else focusPoint();
+  renderDetails();
+  const hash = '#'+num(selected+1);
+  if (location.hash !== hash) {
+    try {history.replaceState(null,'',hash)} catch {location.hash = hash}
+  }
+}
+pts.forEach(([name,x,y],i) => {
+  const entry = document.createElement('button'), badge = document.createElement('b');
+  badge.textContent = num(i+1);
+  entry.append(badge,name);
+  entry.dataset.idx = i;
+  entry.onclick = () => activate(i);
+  picker.add(new Option(num(i+1)+'　'+name,i));
+  nav.append(entry);
+  entries.push(entry);
+
+  // The campus overview selects the entire map and has no marker of its own.
+  if (i === 0) return;
+  const pin = document.createElement('button');
+  pin.className = 'pin'+(x>350?' east':x<-340?' west':'');
+  pin.textContent = num(i+1);
+  pin.style.left = (50+x/10)+'%';
+  pin.style.top = (50-y/11.9)+'%';
+  pin.setAttribute('aria-label',name);
+  pin.title = name;
+  pin.dataset.idx = i;
+  pin.onclick = () => activate(i,true);
+  plane.append(pin);
+  pins[i] = pin;
+});
+search.oninput = filter;
+search.onkeydown = e => {
+  if (e.key === 'Enter' && !e.isComposing) entries.find(entry => !entry.hidden)?.click();
+};
+picker.onchange = () => activate(Number(picker.value));
+qs('#prev').onclick = () => activate(selected-1);
+qs('#next').onclick = () => activate(selected+1);
+function locate() {
+  const value = Number(location.hash.slice(1));
+  activate(Number.isInteger(value) && value>=1 && value<=pts.length ? value-1 : 0);
+}
+window.addEventListener('hashchange',locate);
+filter();
+locate();
+</script>
+</body>
+</html>
