@@ -1,0 +1,31 @@
+name: Publish the 46-camera Blender scene
+on:
+  push:
+    branches: [campus-v1]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event.created && github.repository == 'stephenzhang0529/NEU-Hunnan-3D'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the release files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reassemble and verify the Blender project
+        run: |
+          cd campus
+          cat NEU-Hunnan.blend.0?? > NEU-Hunnan.blend
+          echo 'c4da11c0c7ae892068db81826d0b17738d7eb8390400e2e9c17161c8e250b528  NEU-Hunnan.blend' > NEU-Hunnan.blend.sha256
+          sha256sum -c NEU-Hunnan.blend.sha256
+          zstd --test NEU-Hunnan.blend
+      - name: Attach the verified scene to the first campus release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 campus/NEU-Hunnan.blend campus/NEU-Hunnan.blend.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title '东北大学浑南校区 · 46 机位 Blender 工程' \
+            --notes-file README.md

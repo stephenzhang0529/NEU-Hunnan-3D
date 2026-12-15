@@ -2,6 +2,7 @@ import bpy,os,sys,math
 from mathutils import Vector
 from pathlib import Path
 from math import sin,cos,radians
+os.chdir(Path(__file__).resolve().parent)
 s=bpy.context.scene
 i=int(sys.argv[-1]);gpu=int(os.getenv('GPU','0'))
 # Prefer OptiX where available. A CPU-only system can also render the gallery.
@@ -23,11 +24,31 @@ else:
  s.cycles.device='CPU'
 s.cycles.use_auto_tile=False
 s.cycles.use_denoising=True;s.cycles.denoising_use_gpu=bool(gpus);s.cycles.denoiser='OPENIMAGEDENOISE'
-s.cycles.samples=int(os.getenv('SPP','12'));s.cycles.adaptive_min_samples=min(s.cycles.samples,int(os.getenv('MIN','64')))
-s.cycles.adaptive_threshold=float(os.getenv('NOISE','.012'))
-s.render.resolution_x=int(os.getenv('PX','1024'));s.render.resolution_y=9*s.render.resolution_x//16
+# Reuse the acquisition settings from the 46-view gallery for final output.
+mode="details" if os.getenv("DETAIL") else os.getenv("MODE","preview")
+def defaults(n):
+ if mode != "masters":return (1024,12,8,.02)
+ if n in (29,30):return (7600,640,48,.014)
+ if n in (40,41):return (7680,1152,72,.0115)
+ if n in (8,10,35,44,45):return (7680,2048,96,.009)
+ if 21<=n<=28:return (7680,1024,48,.013)
+ if 11<=n<=19 or n in (31,32,36,37,38):return (7680,768,48,.014)
+ return (7680,1024,64,.012)
+px,samples,minimum,threshold=defaults(i)
+s.cycles.samples=int(os.getenv('SPP',str(samples)))
+s.cycles.adaptive_min_samples=min(s.cycles.samples,int(os.getenv('MIN',str(minimum))))
+s.cycles.adaptive_threshold=float(os.getenv('NOISE',str(threshold)))
+s.render.resolution_x=int(os.getenv('PX',str(px)))
+s.render.resolution_y=9*s.render.resolution_x//16
+s.render.resolution_percentage=100
+if mode=='masters':
+ s.render.image_settings.file_format='PNG'
+ s.render.image_settings.color_depth='16'
 s.camera=c=next((o for o in s.objects if o.type=='CAMERA' and o.name.startswith('%02d'%i)),None)
 if c is None:raise SystemExit('Camera not available in this build')
+if 39<=i<=41:
+ s.node_tree.nodes["透视起点"].inputs[1].default_value=540
+ if i>39:s.render.resolution_y=s.render.resolution_x
 if i in (29,30):s.render.resolution_y=round(132*s.render.resolution_x/152)
 az,el=c['az'],c['el'];sun=bpy.data.objects['九月 · 太阳']
 sun.rotation_euler=(-Vector((cos(radians(az))*cos(radians(el)),sin(radians(az))*cos(radians(el)),sin(radians(el))))).to_track_quat('-Z','Y').to_euler()
@@ -44,7 +65,6 @@ if i<=20 or i>=29:
 if i==14:exec(open('night.py').read())
 s.view_settings.exposure=c.get('ev',.04)+float(os.getenv('EV','0'))
 if os.getenv('DETAIL'):exec(open('detail.py').read())
-mode="details" if os.getenv("DETAIL") else os.getenv("MODE","preview")
 if mode not in ('preview','masters','details'):raise SystemExit('Unknown MODE')
 Path(mode).mkdir(exist_ok=True)
 if mode=='details':
