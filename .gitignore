@@ -1,5 +1,6 @@
 # Local Blender outputs and autosaves
 *.blend
+!/models/*.blend
 *.blend[0-9]*
 *.blend@
 *.blend.gz

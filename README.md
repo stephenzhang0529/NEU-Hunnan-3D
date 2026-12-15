@@ -1,0 +1,49 @@
+# 东北大学浑南校区 · NEU Hunnan 3D
+
+[English](README_EN.md) · [模型下载](models/) · [构建与渲染](BUILD.md) · [参考资料](CREDITS.txt)
+
+![从东南方向看图书馆与学馆群](docs/media/05.jpg)
+
+这是一份用 Blender 和 Python 重建沈阳东北大学浑南校区的非官方作品。沿着中轴步行，既能看到各座学馆的屋顶和院落，也能走进图书馆的五层公共空间。画面由 Cycles 渲染，部分建筑、室内陈设和景观根据公开资料推估，仅供视觉创作。
+
+## 从这里开始
+
+- **看校园**　下载仓库后用浏览器打开 [docs/index.html](docs/index.html)，可按区域浏览 17 张预览图。打开 [中庭全景](docs/atrium.html) 可拖动环视。两个页面都能离线使用。
+- **编辑建筑**　从下表下载单体文件，建议用 Blender 4.5 LTS 打开。模型已打包所用图像，无需先运行建模脚本。
+- **生成校园**　按 [构建指南](BUILD.md) 在本机生成可编辑的校园和独立图书馆工程。公开版使用局部米制坐标，+X 朝东，+Y 朝北。
+
+| 可直接下载的工程 | 内容 | 文件大小 |
+| --- | --- | ---: |
+| [西看台](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/WestStand.blend) | 膜结构、看台座席、通道与门窗 | 23.9 MB |
+| [一号综合实验楼 B 座](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/LabB.blend) | 高低两翼和中央退台，按规划方案重建 | 28.9 MB |
+| [一号教学楼与学生活动中心](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/SouthBuildings.blend) | 阶梯教室群、教学翼与分级屋面 | 30.8 MB |
+
+[模型 SHA-256 校验值](models/SHA256SUMS)
+
+## 走进图书馆
+
+![图书馆中庭与采光顶](docs/media/21.jpg)
+
+| 二层服务大厅 | 四层藏阅空间 |
+| --- | --- |
+| ![二层服务大厅](docs/media/23.jpg) | ![书架与阅览座席](docs/media/25.jpg) |
+
+## 从砖墙到看台
+
+| 学馆红砖立面 | 建筑学馆天窗 |
+| --- | --- |
+| ![陶板与窗洞](docs/media/10.jpg) | ![三角天窗投影](docs/media/45.jpg) |
+| **西看台白天** | **西看台夜景** |
+| ![西看台斜视](docs/media/12.jpg) | ![西看台夜景](docs/media/14.jpg) |
+
+## 公开版与展示版
+
+影集选自 46 机位的展示版。[展示版统计](data/showcase.json) 记录了约 2115 万个三角面、19690 个植被实例和 47 张打包图像。统计网格时排除了预览树冠，未展开重复实例和修改器。
+
+公开源码以 38 机位版本为基础，保留校园建筑、体育设施、图书馆内景、道路和植被生成程序。它省略校徽、手写校名轮廓及后续基于影像配准的道路和三栋楼细化数据。部分屋面和场地会与影集有差异。本仓库不含展示版校园总工程、卫星底图、参考照片、现场视频或 8K 原图。
+
+## 贡献和授权
+
+欢迎用 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 指出建筑名称、楼层、铺装或陈设与实景的差别。请附建筑、观察方向和拍摄时间，只分享有权公开的材料，避免带入人脸、证件和私人信息。
+
+项目代码使用 [MIT](LICENSE)。作者有权授权的模型与渲染图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再利用时请署名并注明修改。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[局部数据](src/base/ways.json) 遵循 ODbL 1.0。材质、植被和天空来自 [Poly Haven](https://polyhaven.com/license)。字体和其他第三方资料保留各自许可，详见 [CREDITS.txt](CREDITS.txt)。

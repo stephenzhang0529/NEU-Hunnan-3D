@@ -1,0 +1,56 @@
+NEU Hunnan 3D · 非官方校园重建
+https://github.com/stephenzhang0529/NEU-Hunnan-3D
+
+本项目为独立的视觉重建。学校及设计机构没有为本项目背书。
+模型中的楼层、跨度、植栽与部分材质由公开资料估算，不能用作竣工记录或工程依据。
+
+代码与作品
+原有权利人拥有的程序代码按仓库 LICENSE 中的 MIT 条款提供。
+项目作者有权授权的模型和渲染图按 CC BY 4.0 提供。
+https://creativecommons.org/licenses/by/4.0/
+署名示例  NEU Hunnan 3D contributors · CC BY 4.0 · https://github.com/stephenzhang0529/NEU-Hunnan-3D
+请说明修改内容。学校标识、建筑设计、引用资料和第三方数据不在本项目的授权范围内。
+
+数据与资产
+© OpenStreetMap contributors. Local map extract in src/base/ways.json, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+坐标已平移为模型局部米制坐标，+X 向东，+Y 向北。保留 OSM 要素编号与标签。
+植被、天空及基础纹理取自 Poly Haven (CC0)
+https://polyhaven.com/license
+tree_small_02, island_tree_02, shrub_01, shrub_03, fir_sapling_medium,
+brick_wall_08, grass_ground, concrete_pavement, asphalt_02, kloofendal_48d_partly_cloudy_puresky
+中文标牌用 Droid Sans Fallback。src/Han.ttf 按 Apache License 2.0 发布。
+见 src/FONT-NOTICE.txt 和 src/FONT-LICENSE.txt。
+
+建筑资料
+东北大学浑南校区管委会 · 校园概况与照片
+https://hnxqgwh.neu.edu.cn/2019/0121/c2912a51571/page.htm
+https://hnxqgwh.neu.edu.cn/2019/0326/c2900a88675/page.htm
+中国建筑设计研究院本土设计研究中心 / 有方 · 图书馆。摄影 张广源、傅晓铭、喻弢
+https://www.archiposition.com/items/c722787a86
+东北大学图书馆 · 馆藏与分区
+https://www.lib.neu.edu.cn/page/jygz/zn/gcdt/
+https://www.lib.neu.edu.cn/page/tplj/hnxq/
+https://www.lib.neu.edu.cn/page/jygz/zn/gcbj/
+一号教学楼 · 东北大学基建处、中科院建筑设计研究院
+https://jjch.neu.edu.cn/2015/0620/c2845a51834/pagem.htm
+https://www.adcas.cn/newsinfo/5553738.html
+学生中心与综合实验楼 B 座 · 沈阳市自然资源局规划公示、学校基建处
+https://zrzyj.shenyang.gov.cn/zxbs/gsgg/jsxmfapqphgs/202612/P020261210518539203196.pdf
+https://zrzyj.shenyang.gov.cn/zxbs/gsgg/jsxmfapqphgs/202508/P020250825400639743142.pdf
+https://jjch.neu.edu.cn/2025/0306/c2840a278289/pagem.htm
+东北大学体育场馆管理中心 · 田径场实拍。看台还参照现场视频，未附原片。
+https://tycg.neu.edu.cn/2023/0424/c2996a229161/page.htm
+风雨操场与西门 · 张引公开课件第 5、19 页，摄影原栋良及软件学院同学
+https://dccn.blob.core.windows.net/2022/Slide/%E6%95%99%E8%82%B2%E4%B8%93%E5%9C%BA_C5_%E5%BC%A0%E5%BC%95_%E6%95%99%E8%82%B2%E8%80%85%E7%9C%8B%20.NET%20-%20%E6%9C%AC%E7%A7%91%E9%99%A2%E6%A0%A1.pdf
+建筑学馆、学生生活服务中心等展示版资料
+https://www.thad.com.cn/front/page/roll_info?id=160721
+https://www.archcollege.com/49561.html
+https://www.archiposition.com/items/20180525111042
+https://nein.cscec.com/ywly27/sjyw27/whjz27/201905/2935664.html
+https://www.ahjzu.edu.cn/jsxh/2021/0406/c12883a162326/page.htm
+
+部分景观和建筑轮廓以 Esri World Imagery 为视觉参考，展示版还参考 Google Maps 与 Google Earth。
+https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+未附卫星图、学校照片、Google 三维资产、现场视频或原始建筑图纸。
