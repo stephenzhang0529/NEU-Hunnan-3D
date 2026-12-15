@@ -16,6 +16,7 @@
 
 | 可直接下载的工程 | 内容 | 文件大小 |
 | --- | --- | ---: |
+| **[完整校园（NEU-Hunnan.blend）](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)** | 全校建筑与景观、图书馆五层内景、46 个预设机位和 47 张已打包图像 | 441.3 MB |
 | [西看台](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/WestStand.blend) | 膜结构、看台座席、通道与门窗 | 23.9 MB |
 | [一号综合实验楼 B 座](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/LabB.blend) | 高低两翼和中央退台，按规划方案重建 | 28.9 MB |
 | [一号教学楼与学生活动中心](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/SouthBuildings.blend) | 阶梯教室群、教学翼与分级屋面 | 30.8 MB |
