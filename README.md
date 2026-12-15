@@ -49,6 +49,6 @@
 
 ## 贡献和授权
 
-欢迎用 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 指出建筑名称、楼层、铺装或陈设与实景的差别。请附建筑、观察方向和拍摄时间，只分享有权公开的材料，避免带入人脸、证件和私人信息。
+欢迎提出 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 或 [Pull Requests](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls)。
 
 项目代码使用 [MIT](LICENSE)。作者有权授权的模型与渲染图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再利用时请署名并注明修改。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[局部数据](src/base/ways.json) 遵循 ODbL 1.0。材质、植被和天空来自 [Poly Haven](https://polyhaven.com/license)。字体和其他第三方资料保留各自许可，详见 [CREDITS.txt](CREDITS.txt)。
