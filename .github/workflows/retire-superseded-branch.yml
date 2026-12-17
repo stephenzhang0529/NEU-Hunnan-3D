@@ -1,0 +1,26 @@
+name: Retire the superseded campus branch
+on:
+  push:
+    branches: [campus-v2]
+    paths: ['.github/workflows/retire-superseded-branch.yml']
+permissions:
+  contents: write
+jobs:
+  retire:
+    if: github.repository == 'stephenzhang0529/NEU-Hunnan-3D' && github.event.before == '38934c42cc0c9562f352eb43c3c02cc62add5152'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 3
+      - name: Delete only the already merged branch at its verified commit
+        run: |
+          set -euo pipefail
+          old=b46ff047ce68f42c615652184d063e877f331275
+          test "$(git rev-parse HEAD^)" = '38934c42cc0c9562f352eb43c3c02cc62add5152'
+          git merge-base --is-ancestor "$old" HEAD^
+          test "$(git ls-remote --exit-code origin refs/tags/v2.0.0 | cut -f1)" = "$old"
+          test "$(git ls-remote --exit-code origin refs/heads/campus-07r | cut -f1)" = "$old"
+          git push --force-with-lease="refs/heads/campus-07r:$old" origin :refs/heads/campus-07r
+          test "$(git ls-remote --exit-code origin refs/tags/v2.0.0 | cut -f1)" = "$old"
