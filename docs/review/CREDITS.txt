@@ -1,0 +1,84 @@
+东北大学 · 浑南校区  |  校园外景重建
+基于公开照片、地图和设计资料的艺术重建。非测绘模型，不用于工程，具体参见随附说明。
+Map data © OpenStreetMap contributors. Data under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+Derived local geometry data provided in ways.json. Reference origin 123.41813 E, 41.65085 N.
+东北大学浑南校区管委会建筑照片与校区介绍（建模参考）
+https://hnxqgwh.neu.edu.cn/2019/0326/c2900a88675/page.htm
+https://hnxqgwh.neu.edu.cn/2019/0121/c2912a51571/page.htm
+中国建筑设计研究院本土设计研究中心 / 有方（图书馆）
+https://www.archiposition.com/items/c722787a86
+Esri World Imagery 仅辅助核对公开可见的形态，无影像贴图。
+Poly Haven CC0  https://polyhaven.com/license
+brick_wall_08 / grass_ground / asphalt_02 / concrete_pavement
+kloofendal_48d_partly_cloudy_puresky / island_tree_02 / tree_small_02 / fir_sapling_medium / shrub_01 / shrub_03
+校园铭文和校标的建模参考来自东北大学官网，仅用于还原真实建筑。标识的相关权利归原权利人所有。
+https://www.neu.edu.cn/xygk/ddbs.htm
+
+田径场西看台以用户提供的 6.85 秒竖屏实拍视频为依据。片头 0 至 2.3 秒可看到前墙、窗洞、灰色长排坐席、黄色通道标记、中部曲面棚与外挑边角。视频未嵌入工程与交付文件。
+风雨操场外观另参考东北大学课程实拍照片，原栋良摄。见下列公开报告第 5 页。
+https://dccn.blob.core.windows.net/2022/Slide/%E6%95%99%E8%82%B2%E4%B8%93%E5%9C%BA_C5_%E5%BC%A0%E5%BC%95_%E6%95%99%E8%82%B2%E8%80%85%E7%9C%8B%20.NET%20-%20%E6%9C%AC%E7%A7%91%E9%99%A2%E6%A0%A1.pdf#page=5
+
+东北大学 · 浑南校区图书馆 ｜ 室内重建
+建筑空间和实拍参考　中国建筑设计研究院本土设计研究中心 / 有方　摄影 张广源、傅晓铭、喻弢
+https://www.archiposition.com/items/c722787a86
+楼层分区、书架与入口实拍　东北大学图书馆
+https://www.lib.neu.edu.cn/page/jygz/zn/gcdt/
+https://www.lib.neu.edu.cn/page/tplj/hnxq/
+https://www.lib.neu.edu.cn/page/jygz/zn/gcbj/
+地上五层公共空间重建。楼层标高、开间、家具、植被与灯光根据照片推估。地下一层、机电和后勤空间未复原。工程中不含原始参考照片。中文标牌由 Droid Sans Fallback 轮廓制作。室外原场景资料见 CREDITS.txt。
+
+
+一号教学楼 · 东北大学基建处与中科院建筑设计研究院
+https://jjch.neu.edu.cn/2015/0620/c2845a51834/pagem.htm
+https://www.adcas.cn/newsinfo/5553738.html
+学生中心 · 沈阳市自然资源局 2026 年 12 月规划变更批前公示
+https://zrzyj.shenyang.gov.cn/zxbs/gsgg/jsxmfapqphgs/202612/P020261210518539203196.pdf
+卫星图形态核对 · Esri World Imagery
+https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+
+图书馆外窗、石拱桥和田径场
+楼层窗洞根据设计照片、剖面与模型楼板标高重排。反射效果为视觉近似。地上五层内景沿用前一版的布置、灯光、材质与相机。
+东北大学体育场馆管理中心　浑南校区体育场地介绍及实拍
+https://tycg.neu.edu.cn/2023/0424/c2996a229161/page.htm
+Esri World Imagery　校园水系、桥面与运动场平面位置参考
+https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+石拱桥、白色两米围网据现场反馈。未找到可确认同一座桥的侧面实拍。拱券与栏板、网片做法、立柱及门扇按参考影像和模型尺寸推估。球场原绿色高网保留。
+
+
+## 校门、场地和总平面
+
+- [西门正面](gallery.html#33)沿用[张引公开课件第 19 页](https://dccn.blob.core.windows.net/2022/Slide/%E6%95%99%E8%82%B2%E4%B8%93%E5%9C%BA_C5_%E5%BC%A0%E5%BC%95_%E6%95%99%E8%82%B2%E8%80%85%E7%9C%8B%20.NET%20-%20%E6%9C%AC%E7%A7%91%E9%99%A2%E6%A0%A1.pdf#page=19)标注为浑南校区西门的照片比例。软件学院同学拍摄的画面中可辨连续砖墙、三孔入口、浅色叠涩门楣、题字和英文校名。外侧段宽度结合卫星影像估计。门扇、背立面、灯具、石雕纹样和局部构造未实测。[门楣特写](details/33.jpg)。
+- [小西门](gallery.html#34)在西侧宿舍之间，依据现场反馈和道路 1348973955 与 1113048708 的走向，朝沈营大街。立面、精确门位、设施及尺寸为推估。
+- [西看台](exterior.html#12)依据[校方实拍](https://tycg.neu.edu.cn/2023/0424/c2996a229161/page.htm)和现场视频调整。中部单门厅，两侧各八扇窗。窗楣外挑，玻璃竖直，返边呈楔形。窗洞宽度、倾角及框扇分格仍为推定。[窗洞特写](details/12.jpg)。
+- [文管学馆屋面](exterior.html#35)的旧机组按全局坐标散布。更新后按两院朝向布置，21 台各有 4 处支座。对机组底部实际网格的中心及四角共 420 个位置复测，均有屋面承托。建筑、信息两馆也作了复测。[支座近景](details/35.jpg)和[几何核验](Library/geometry-v6.json)可查。
+- [1 号综合实验楼 B 座](gallery.html#36)按[沈阳市公示方案](https://zrzyj.shenyang.gov.cn/zxbs/gsgg/jsxmfapqphgs/202508/P020250825400639743142.pdf)、[基建处鸟瞰](https://jjch.neu.edu.cn/2025/0306/c2840a278289/pagem.htm)重建。公示板中南侧独立低楼为 A 座，本次仅建 B 座地上建筑外观。西、东两翼女儿墙分别高 39.15 米和 29.55 米，最高点分别为 41.65 米和 32.00 米。中央退台为 24.10、19.60、15.10 米。[施工跟踪资料](https://shenji.neu.edu.cn/2026/0511/c2493a453569/page.htm)未提供竣工测量。屋顶细部、开窗、铺装、标高与全校坐标的衔接含推估。[主入口](gallery.html#37)　[正射图](gallery.html#38)　[独立 B 座工程](LabB.blend)
+- [道路与屋面核对](survey.html)可看 6 幅连续分区正射，启闭路轴及过街标线。校内新路面由 28 条建模轴线生成，模型设 32 处过街线，33 组减速标线。阴影下的局部走向、漆线间距、路缘和设施为拟合或估算。已有工作目录使用本地卫星图，压缩包不包含影像原件，仍可看正射和矢量标线，也可载入对应的 1600 × 1600 底图。
+
+三处屋顶与南广场修订
+清华大学建筑设计研究院　建筑学馆
+https://www.thad.com.cn/front/page/roll_info?id=160721
+建筑学院　设计资料及图纸
+https://www.archcollege.com/49561.html
+有方　建筑学馆
+https://www.archiposition.com/items/20180525111042
+中建东北院　学生生活服务中心方案资料
+https://nein.cscec.com/ywly27/sjyw27/whjz27/201905/2935664.html
+卫星形态参照以提供的校园图及 Esri World Imagery 为主，投影仅用于本工程核对。
+Google Maps、Google Earth 卫星视图仅供人工交叉核对。未置入 Google 影像、三维网格或贴图。
+https://www.google.com/maps/@41.65187,123.41636,19z/data=!3m1!1e3
+https://earth.google.com/web/@41.65199,123.41884,0a,889d,35y,0h,0t,0r
+校区文科 1 楼与文科 2 楼的名称对照　安徽建筑大学体育建筑案例介绍
+https://www.ahjzu.edu.cn/jsxh/2021/0406/c12883a162326/page.htm
+图书馆南广场依建模要求撤去模型旗杆与旗面，保留步道、路灯和铺装。
+
+
+07R · 实景复核与校园道路
+第七版新增实拍对照清单见 OBSERVATIONS.md 及 references.html。
+道路和步道使用原工程的 OpenStreetMap 几何记录。相关数据为同目录 ways.json。
+Map data © OpenStreetMap contributors. Data under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+Droid Sans Fallback 字体随工程所用 Han.ttf 提供，见 FONT-NOTICE.txt 及 FONT-LICENSE.txt。
+Liberation Serif Bold 随源码提供，见 Liberation-LICENSE.txt。
+公开图文、全景、视频与卫星底图只作现场特征比对。实拍影像及其音频未装入本版图集与源码。
+模型内的校名、校徽、楼牌字样以原景为依据。露天小西门、室内局部平面与停车车辆均含示意内容。

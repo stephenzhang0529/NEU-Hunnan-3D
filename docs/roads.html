@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>道路与标线 ｜ 东北大学浑南校区</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/roads.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script defer src="assets/plan.js"></script>
+<script defer src="assets/roadview.js"></script>
+</head>
+<body>
+<header class="mast">
+<div class="band">
+<a class="brand" href="index.html"><img width="45" height="42" src="assets/mark.svg" alt=""><div>东北大学 · 浑南校区<small>HUNNAN CAMPUS &nbsp;/&nbsp; SHENYANG</small></div></a>
+<nav><a href="index.html#tour/2/389">沿路看实景复原</a><a href="index.html#map">校园地图</a><a aria-current="page" href="roads.html">道路详图</a><a href="review/index.html">复核记录</a></nav>
+<a class="project" href="index.html">返回图集</a>
+</div>
+</header>
+<main class="wrap">
+<section class="survey">
+<div class="environment">
+ <div id="plot" tabindex="0" role="region" aria-label="道路俯视图，滚轮或加减键缩放，拖动或方向键平移">
+  <svg id="canvas" viewBox="0 0 1304 1304" xmlns="http://www.w3.org/2000/svg">
+   <rect width="1304" height="1304" fill="#f0eee6" stroke="none"/>
+   <image id="background" href="thumbs/campus.jpg" x="0" y="0" width="1304" height="1304" preserveAspectRatio="xMidYMid meet"/>
+   <g id="layers" transform="translate(652 652) scale(1 -1)" stroke="none" fill-rule="evenodd"></g>
+   <g id="target" display="none"><circle r="12.5" fill="none" stroke="#111" stroke-opacity=".55" stroke-width=".55"/><circle r="12.5" stroke="#fcf7d3" stroke-width=".24" fill="none"/></g>
+  </svg>
+  <div id="sites"></div>
+  <div class="navpad"><button id="zoomin" title="放大" aria-label="放大">＋</button><button id="zoomout" title="缩小" aria-label="缩小">−</button><button id="reset">全图</button></div>
+  <div id="ruler">100 m</div><div class="north">N<span>↑</span></div>
+ </div>
+ <div class="help"><span>拖动平移，滚轮缩放。点选圆点查看过街位置。</span><span id="level"></span></div>
+</div>
+<aside id="options">
+  <div class="kicker">STREET PLAN &nbsp;/&nbsp; 07</div>
+  <h1>道路与标线</h1>
+  <p>从 Blender 的路面网格提取轮廓。关掉底图，即可查看树冠、车辆和屋檐下方的铺装。</p>
+  <div id="places" role="group" aria-label="快速定位"></div>
+  <div class="cut">
+   <label for="cross" class="capline">校内过街点</label>
+   <div class="seek"><button id="prevPoint" aria-label="上一处">‹</button><select id="cross"></select><button id="nextPoint" aria-label="下一处">›</button></div>
+   <p id="statistics" aria-live="polite"></p>
+   <details id="sectionPlot" hidden>
+    <summary>查看两侧接坡剖面</summary>
+    <div id="graph"></div>
+    <div class="plotkey"><span>中线</span><span>两侧取样</span></div>
+    <p class="fine">横轴从车行道指向步道，纵轴以沥青面为零点，按毫米放大。每隔 33 毫米从模型读取一个高度，两条侧线距中线各 1.51 米。</p>
+   </details>
+  </div>
+  <div class="cut">
+   <div class="capline">模型图层<button id="clearLayers" type="button">仅看底图</button></div>
+   <div class="key">
+    <label><input type="checkbox" checked data-section="roads streets"><i style="--c:#354451"></i>车行道</label>
+    <label><input type="checkbox" checked data-section="parking"><i style="--c:#5b6759"></i>车场</label>
+    <label><input type="checkbox" checked data-section="walk retained"><i style="--c:#d99474"></i>人行铺装</label>
+    <label><input type="checkbox" checked data-section="shore"><i style="--c:#0e8992"></i>水岸</label>
+    <label><input type="checkbox" checked data-section="crossing other cityline"><i style="--c:#fffefa"></i>白色标线</label>
+    <label><input type="checkbox" checked data-section="yellow cityyellow"><i style="--c:#ffd156"></i>黄线与网格</label>
+    <label><input type="checkbox" checked data-section="sites"><i class="round" style="--c:#a53521"></i>过街点</label>
+    <label><input type="checkbox" data-section="lamp"><i class="round" style="--c:#6ee7fc"></i>校内路灯</label>
+    <label><input type="checkbox" data-section="drain cover"><i class="round" style="--c:#d69ee5"></i>雨水篦与井盖</label>
+   </div>
+   <div class="row"><label for="opacity">图层浓度</label><input id="opacity" type="range" min="5" max="100" value="86"></div>
+  </div>
+  <div class="cut">
+   <label class="capline" for="base">对照底图</label>
+   <select id="base"><option value="new">第七版正射图</option><option value="before">第六版同机位</option><option value="off">不使用底图</option><option value="local" id="localChoice" disabled>本机参考图</option></select>
+   <div class="row"><label for="intensity">底图浓度</label><input id="intensity" type="range" min="0" max="100" value="83"></div>
+   <details>
+    <summary>叠加项目原始卫星图</summary>
+    <p>可选择项目配准时使用的 1600 × 1600 全校影像。图片只在本地显示，关闭页面即释放。图上为北，中心与模型原点重合，四周不可裁边。定位时以道路和地面为准，高层屋顶在斜拍中会偏移。</p>
+    <input type="file" accept="image/jpeg,image/png,image/webp" id="file" aria-label="选择本机参考影像">
+    <p id="fileNote" role="status"></p>
+   </details>
+  </div>
+  <p class="note">图中距离按模型坐标换算。全图模式下标线略作加粗，放至街道尺度后显示原宽。轮廓按厘米级容差简化，遮挡区域的走向和标线含推定。房屋内的铺地、原版广场及部分桥面独立建模，未纳入这组道路图层。</p>
+</aside>
+</section>
+<footer><span>东北大学 · 浑南校区 &nbsp; / &nbsp; 建筑与道路</span><div><a href="review/references.html">实景依据</a><a href="review/CREDITS.txt">素材署名</a></div></footer>
+</main>
+</body></html>

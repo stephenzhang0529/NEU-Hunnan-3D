@@ -1,0 +1,1129 @@
+{
+  "project": "NEU-Hunnan-07R",
+  "checks": {
+    "external_resources": true,
+    "cameras": true,
+    "equipment_supports": true,
+    "lecture_hall": true,
+    "lab_and_gym": true,
+    "north_halls": true,
+    "door_rays": true,
+    "brushed_coatings": true,
+    "metal_assemblies": true,
+    "pedestrian_gates": true,
+    "parking": true,
+    "bridge_ends": true,
+    "trees": true,
+    "footprint_projection": true,
+    "road_walls": true,
+    "road_boundaries": true,
+    "road_surface": true,
+    "crossings": true,
+    "profiles": true,
+    "turn": true,
+    "paint": true,
+    "gaps_between_bars": true,
+    "planar_connectivity": true,
+    "rolling_disc": true
+  },
+  "metrics": {
+    "triangles": 36675100,
+    "meshes": 46014,
+    "packed": 47,
+    "cameras": 426,
+    "doors": 14,
+    "sightlines": 54,
+    "dormWindows": 5872,
+    "dorms": 6,
+    "bricks": 169602,
+    "supports": 74,
+    "supportSamples": 1070,
+    "skylight": 16,
+    "transoms": 36,
+    "benches": 212,
+    "clearanceMm": 6.418,
+    "labGlass": 54,
+    "chairSamples": 480,
+    "headsets": 48,
+    "gym": 118,
+    "gymFeet": 708,
+    "metal": 15,
+    "plaques": 33,
+    "signSamples": 165,
+    "north": {
+      "西": [
+        524,
+        []
+      ],
+      "东": [
+        467,
+        []
+      ]
+    },
+    "footprintCount": 36,
+    "gateCount": 22,
+    "gateRays": 550,
+    "streetProfiles": 27,
+    "roadsKm": 7.714,
+    "driveM2": 90362.8,
+    "walkM2": 103742.64,
+    "kerbs": 19004,
+    "streetLights": 234,
+    "parking": 424,
+    "cars": 224,
+    "axles": 896,
+    "mockSides": 448,
+    "plateErrorMm": 0.038,
+    "lamp": 277,
+    "drain": 471,
+    "cover": 117,
+    "origins": 24077,
+    "hulls": 8571,
+    "moved": 27,
+    "zebra": 32,
+    "stripes": 365,
+    "west": 10,
+    "profiles": 192,
+    "combs": 35,
+    "rumble": 210,
+    "paint": 12128,
+    "localPaint": 700,
+    "combChecks": 149303,
+    "turnRays": 14693,
+    "turnMaxMm": 8.43,
+    "jointMm": 2.2,
+    "approachCount": 64,
+    "wallsAtHeight": 5469,
+    "discDiameter": 1.5,
+    "projectedWalks": 85,
+    "dropSamples": 9792,
+    "bridges": 2,
+    "bridgeSamples": 1802
+  },
+  "paint": {
+    "cross": {
+      "tested": 758,
+      "low": 4.5,
+      "high": 4.5,
+      "fails": [],
+      "inverted": 0
+    },
+    "reduce": {
+      "tested": 421,
+      "low": 10.0,
+      "high": 10.0,
+      "fails": [],
+      "inverted": 0
+    },
+    "white": {
+      "tested": 817,
+      "low": 4.1,
+      "high": 4.1,
+      "fails": [],
+      "inverted": 0
+    },
+    "yellow": {
+      "tested": 3580,
+      "low": 3.5,
+      "high": 3.5,
+      "fails": [],
+      "inverted": 0
+    },
+    "box": {
+      "tested": 294,
+      "low": 4.5,
+      "high": 4.5,
+      "fails": [],
+      "inverted": 0
+    },
+    "parkline": {
+      "tested": 6258,
+      "low": 3.7,
+      "high": 3.7,
+      "fails": [],
+      "inverted": 0
+    }
+  },
+  "frontage": {
+    "white": {
+      "panels": 2,
+      "samples": 10,
+      "range": [
+        4.2,
+        4.2
+      ],
+      "surface": {
+        "asphalt": 10
+      }
+    },
+    "yellow": {
+      "panels": 2,
+      "samples": 10,
+      "range": [
+        4.2,
+        4.2
+      ],
+      "surface": {
+        "asphalt": 10
+      }
+    },
+    "hatch": {
+      "panels": 6,
+      "samples": 30,
+      "range": [
+        3.2,
+        5.2
+      ],
+      "surface": {
+        "asphalt": 30
+      }
+    },
+    "divider": {
+      "panels": 62,
+      "samples": 310,
+      "range": [
+        4.4,
+        4.4
+      ],
+      "surface": {
+        "street": 310
+      }
+    },
+    "dorm_line": {
+      "panels": 4,
+      "samples": 20,
+      "range": [
+        4.2,
+        4.2
+      ],
+      "surface": {
+        "road": 20
+      }
+    },
+    "slope_line": {
+      "panels": 2,
+      "samples": 10,
+      "range": [
+        3.953,
+        4.3
+      ],
+      "surface": {
+        "slope": 6,
+        "asphalt": 4
+      }
+    },
+    "west_walk": {
+      "panels": 10,
+      "samples": 50,
+      "range": [
+        4.8,
+        4.8
+      ],
+      "surface": {
+        "asphalt": 50
+      }
+    },
+    "east_walk": {
+      "panels": 50,
+      "samples": 250,
+      "range": [
+        3.8,
+        9.1
+      ],
+      "surface": {
+        "street": 248,
+        "road": 2
+      }
+    },
+    "ramp_line": {
+      "panels": 2,
+      "samples": 10,
+      "range": [
+        3.992,
+        4.035
+      ],
+      "surface": {
+        "apron": 10
+      }
+    }
+  },
+  "reflectors": {
+    "地面暖黄": [
+      8,
+      0.863,
+      0.863
+    ],
+    "冷白反光漆": [
+      8,
+      0.842,
+      0.842
+    ]
+  },
+  "surface_projection": {
+    "wet_walk_m2": 0.0,
+    "wet_drive_m2": 0.0,
+    "walk_drive_m2": 0.0
+  },
+  "junctions": {
+    "paths": [
+      {
+        "bend": 0,
+        "offset": -0.55,
+        "samples": 3043,
+        "parts": {
+          "walk_sidebrick": 2664,
+          "walk_access": 275,
+          "walk_side": 104
+        },
+        "joints": 0,
+        "max_mm": 2.92
+      },
+      {
+        "bend": 0,
+        "offset": 0.0,
+        "samples": 3029,
+        "parts": {
+          "walk_sidebrick": 2654,
+          "walk_access": 274,
+          "walk_side": 101
+        },
+        "joints": 0,
+        "max_mm": 2.48
+      },
+      {
+        "bend": 0,
+        "offset": 0.55,
+        "samples": 3014,
+        "parts": {
+          "walk_sidebrick": 2642,
+          "walk_access": 274,
+          "walk_side": 98
+        },
+        "joints": 0,
+        "max_mm": 0.76
+      },
+      {
+        "bend": 1,
+        "offset": -0.55,
+        "samples": 1815,
+        "parts": {
+          "walk_sidebrick": 273,
+          "walk_access": 352,
+          "walk_side": 1190
+        },
+        "joints": 0,
+        "max_mm": 1.62
+      },
+      {
+        "bend": 1,
+        "offset": 0.0,
+        "samples": 1868,
+        "parts": {
+          "walk_sidebrick": 282,
+          "walk_access": 385,
+          "walk_side": 1201
+        },
+        "joints": 0,
+        "max_mm": 8.43
+      },
+      {
+        "bend": 1,
+        "offset": 0.55,
+        "samples": 1924,
+        "parts": {
+          "walk_sidebrick": 290,
+          "walk_access": 422,
+          "walk_side": 1212
+        },
+        "joints": 0,
+        "max_mm": 4.43
+      }
+    ],
+    "issues": []
+  },
+  "approaches": {
+    "joint_mm": 2.2,
+    "station_z": 1.275,
+    "crossings": 32,
+    "approaches": 64,
+    "walls": 5469,
+    "poles": 277,
+    "trees": 8571,
+    "profiles": [
+      {
+        "diameter": 0.66,
+        "groups": [
+          {
+            "area": 60298.97,
+            "crossings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "approaches": [
+              -1,
+              1,
+              -2,
+              2,
+              -3,
+              3,
+              -4,
+              4,
+              -5,
+              5,
+              -6,
+              6,
+              -7,
+              7,
+              -8,
+              8,
+              -9,
+              9,
+              -10,
+              10,
+              -11,
+              11,
+              -12,
+              12,
+              -13,
+              13,
+              -14,
+              14,
+              -15,
+              15,
+              -16,
+              16,
+              -17,
+              17,
+              -18,
+              18,
+              -19,
+              19,
+              -20,
+              20,
+              -21,
+              21,
+              -22,
+              22,
+              -23,
+              23,
+              -24,
+              24,
+              -25,
+              25,
+              -26,
+              26,
+              -27,
+              27,
+              -28,
+              28,
+              -29,
+              29,
+              -30,
+              30,
+              -31,
+              31,
+              -32,
+              32
+            ]
+          }
+        ],
+        "outside": []
+      },
+      {
+        "diameter": 0.9,
+        "groups": [
+          {
+            "area": 55056.19,
+            "crossings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "approaches": [
+              -1,
+              1,
+              -2,
+              2,
+              -3,
+              3,
+              -4,
+              4,
+              -5,
+              5,
+              -6,
+              6,
+              -7,
+              7,
+              -8,
+              8,
+              -9,
+              9,
+              -10,
+              10,
+              -11,
+              11,
+              -12,
+              12,
+              -13,
+              13,
+              -14,
+              14,
+              -15,
+              15,
+              -16,
+              16,
+              -17,
+              17,
+              -18,
+              18,
+              -19,
+              19,
+              -20,
+              20,
+              -21,
+              21,
+              -22,
+              22,
+              -23,
+              23,
+              -24,
+              24,
+              -25,
+              25,
+              -26,
+              26,
+              -27,
+              27,
+              -28,
+              28,
+              -29,
+              29,
+              -30,
+              30,
+              -31,
+              31,
+              -32,
+              32
+            ]
+          }
+        ],
+        "outside": []
+      },
+      {
+        "diameter": 1.2,
+        "groups": [
+          {
+            "area": 49720.77,
+            "crossings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "approaches": [
+              -1,
+              1,
+              -2,
+              2,
+              -3,
+              3,
+              -4,
+              4,
+              -5,
+              5,
+              -6,
+              6,
+              -7,
+              7,
+              -8,
+              8,
+              -9,
+              9,
+              -10,
+              10,
+              -11,
+              11,
+              -12,
+              12,
+              -13,
+              13,
+              -14,
+              14,
+              -15,
+              15,
+              -16,
+              16,
+              -17,
+              17,
+              -18,
+              18,
+              -19,
+              19,
+              -20,
+              20,
+              -21,
+              21,
+              -22,
+              22,
+              -23,
+              23,
+              -24,
+              24,
+              -25,
+              25,
+              -26,
+              26,
+              -27,
+              27,
+              -28,
+              28,
+              -29,
+              29,
+              -30,
+              30,
+              -31,
+              31,
+              -32,
+              32
+            ]
+          }
+        ],
+        "outside": []
+      },
+      {
+        "diameter": 1.5,
+        "groups": [
+          {
+            "area": 44662.37,
+            "crossings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "approaches": [
+              -1,
+              1,
+              -2,
+              2,
+              -3,
+              3,
+              -4,
+              4,
+              -5,
+              5,
+              -6,
+              6,
+              -7,
+              7,
+              -8,
+              8,
+              -9,
+              9,
+              -10,
+              10,
+              -11,
+              11,
+              -12,
+              12,
+              -13,
+              13,
+              -14,
+              14,
+              -15,
+              15,
+              -16,
+              16,
+              -17,
+              17,
+              -18,
+              18,
+              -19,
+              19,
+              -20,
+              20,
+              -21,
+              21,
+              -22,
+              22,
+              -23,
+              23,
+              -24,
+              24,
+              -25,
+              25,
+              -26,
+              26,
+              -27,
+              27,
+              -28,
+              28,
+              -29,
+              29,
+              -30,
+              30,
+              -31,
+              31,
+              -32,
+              32
+            ]
+          }
+        ],
+        "outside": []
+      }
+    ]
+  },
+  "bridges": [
+    {
+      "bridge": 0,
+      "samples": 901,
+      "max_dz": 0.0025,
+      "missing": [],
+      "steps": []
+    },
+    {
+      "bridge": 1,
+      "samples": 901,
+      "max_dz": 0.0159,
+      "missing": [],
+      "steps": []
+    }
+  ],
+  "materials": {
+    "标牌工艺 · 203 · 暖银色立体字": {
+      "metallic": 0.79,
+      "aniso": 0.36,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 华天楼 · 深褐色烤漆字": {
+      "metallic": 0.79,
+      "aniso": 0.311,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 华天馆 · 奖章铜饰": {
+      "metallic": 0.977,
+      "aniso": 0.366,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 古铜喷砂底": {
+      "metallic": 0.977,
+      "aniso": 0.088,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 古铜回折边": {
+      "metallic": 0.977,
+      "aniso": 0.419,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 文管学馆 · 暖灰香槟拉丝": {
+      "metallic": 0.977,
+      "aniso": 0.527,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 氧化着色的红棕铝板": {
+      "metallic": 0.79,
+      "aniso": 0.464,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 磨光折边": {
+      "metallic": 0.977,
+      "aniso": 0.31,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 纪念馆 · 淡金收边": {
+      "metallic": 0.977,
+      "aniso": 0.521,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 细拉丝不锈钢": {
+      "metallic": 0.977,
+      "aniso": 0.671,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 缎面黄铜": {
+      "metallic": 0.977,
+      "aniso": 0.618,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 西门浅香槟金属字": {
+      "metallic": 0.79,
+      "aniso": 0.481,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 铸铜字面": {
+      "metallic": 0.977,
+      "aniso": 0.394,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 靛蓝覆膜铝牌": {
+      "metallic": 0.79,
+      "aniso": 0.44,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    },
+    "标牌工艺 · 黄铜抛光阳角": {
+      "metallic": 0.977,
+      "aniso": 0.174,
+      "rotation": 0.25,
+      "links": {
+        "Base Color": true,
+        "Tangent": true,
+        "Roughness": true,
+        "Normal": true
+      },
+      "bumps": 4
+    }
+  },
+  "geometry": {
+    "visible_meshes": 46014,
+    "visible_linked_triangles": 7615197634,
+    "base_triangle_count": 36675100,
+    "cameras": 426,
+    "unpacked": []
+  },
+  "packed_files": {
+    "dependencies": {
+      "images": [],
+      "fonts": [],
+      "sounds": [],
+      "libraries": [],
+      "movieclips": [],
+      "volumes": [],
+      "cache_files": []
+    },
+    "relative_output": true,
+    "autostart": [],
+    "packed_image_count": 47,
+    "embedded_texts": [
+      "00 · 打开与浏览.txt",
+      "01 · 选择机位和光照.py",
+      "02 · 机位索引.txt"
+    ],
+    "default": "60 · 生活服务中心 · 北侧主入口",
+    "aspect": [
+      2560,
+      1440
+    ],
+    "cameras": {
+      "n": 426,
+      "missing": [],
+      "duplicates": []
+    },
+    "compositor": true,
+    "view_switch": [
+      [
+        "47 · 西区 · 三号宿舍北立面",
+        2560,
+        1440,
+        0.08,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "14 · 西看台 · 夜场灯光",
+        2560,
+        1440,
+        0.17,
+        0.014,
+        true,
+        12629.984
+      ],
+      [
+        "11 · 西看台 · 草坪平视",
+        2560,
+        1440,
+        0.04,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "24 · 三层 · 玻璃幕墙和卡座",
+        2560,
+        1440,
+        0.17,
+        4.65,
+        false,
+        83092.0
+      ],
+      [
+        "103 · 一号教学楼 · 连排课桌",
+        2560,
+        1440,
+        -0.837,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "146 · 华天馆 · 展厅全景",
+        2560,
+        1440,
+        -0.584,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "414 · 正射校核 · 校园校核全图",
+        2560,
+        2560,
+        0.134,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "309 · 南环 · 从文管学馆向东",
+        2560,
+        1440,
+        0.068,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "415 · 一号教学楼 · 计算机教室",
+        2560,
+        1440,
+        -0.341,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "421 · 一号教学楼 · 语音教室",
+        2560,
+        1440,
+        -0.358,
+        4.65,
+        false,
+        12629.984
+      ],
+      [
+        "47 · 西区 · 三号宿舍北立面",
+        2560,
+        1440,
+        0.08,
+        4.65,
+        false,
+        12629.984
+      ]
+    ],
+    "round_trip": true
+  },
+  "flags": []
+}
