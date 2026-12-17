@@ -1,4 +1,3 @@
-# Local Blender outputs and autosaves
 *.blend
 !/models/*.blend
 *.blend[0-9]*
@@ -22,24 +21,20 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
-# Work directories, downloaded assets, references and intermediate data
 /build/
 /dist/
 /release/
-/src/base/assets/
-/src/*.json
-/src/*.jpg
-/src/*.png
-/src/base/*.png
-/src/base/*.jpg
-/src/preview/
-/src/masters/
-/src/logs/
-/src/details/
+/campus/
+/delivery/
+/preview/
+/raw/
+/renders/
+/logs/
+/baseline.*
+/info/NEU-Hunnan-*
+/info/lookout-floors.json
 **/ref/
 **/research/
 **/archive/
-**/reliefs.json
-**/aerial.jpg
 **/survey/
 **/Film/

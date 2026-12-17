@@ -1,13 +1,13 @@
-# 东北大学浑南校区 · 校园工程
+# 东北大学浑南校区 · 07R
 
-**Blender 4.5 LTS** · 46 个预置机位 · 26,966 个场景对象 · 47 张已打包图像
+[浏览 426 个机位](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [查看建模源码](https://github.com/stephenzhang0529/NEU-Hunnan-3D/tree/main/src) · [构建指南](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/main/BUILD.md)
 
-打开完整的 `NEU-Hunnan.blend` 即可继续编辑。镜头可以自由移动，图书馆包含地上五层公共空间，其他建筑主要复原外观。8K 渲染原图、卫星底图、参考照片和实拍视频均未附带。
+**直接编辑**请下载 `NEU-Hunnan-07R.blend`，用 Blender 4.5 LTS 打开。工程已打包 47 张图像，打开后默认面向生活服务中心北入口。建议先另存一份副本。
 
-如果下载的是本分支的 ZIP，请先解压，Windows 双击 `campus/restore.cmd`，或运行 `python3 campus/restore.py`，将 18 个分卷还原为同一个 Blender 文件。操作不会覆盖已有的同名工程。
+本次更新涵盖学生公寓、生活服务中心、各校门和校园道路。可走进图书馆、阶梯教室、计算机与语音教室、华天馆和寝室样段，也可切换至田径场夜景。室内仅重建有资料支持的代表空间，部分形态与尺寸为推估。
 
-[重组说明](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/README.md) · [新增机位和复现渲染](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/RENDER.md) · [建模源码与独立建筑](https://github.com/stephenzhang0529/NEU-Hunnan-3D/tree/main)
+在 Blender 文本编辑器中打开「01 · 选择机位和光照.py」，将 `VIEW` 设为 1 至 426 的整数。鼠标留在编辑器中按 Alt + P，再按 F12 渲染。可试试 21 号图书馆中庭、146 号华天馆或 14 号夜场。无需开启脚本自动执行。
 
-此为非官方视觉重建，部分结构和尺寸由公开资料估算。请在有权使用的范围内修改或再发布。模型中可授权的原创部分采用 CC BY 4.0，校名题字、校徽、建筑设计及其他第三方权利不随本项目授予。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0。详见[参考资料及授权](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/CREDITS.txt)。
+**从源码重建**请下载 `NEU-Hunnan-07R-source.zip` 并阅读 BUILD.md。脚本会下载并校验 v1.0.0 底模。SHA256SUMS 可用于核对这两个文件。
 
-SHA-256 · `c4da11c0c7ae892068db81826d0b17738d7eb8390400e2e9c17161c8e250b528`
+本项目为非官方视觉重建。代码采用 MIT 许可，作者有权授权的模型与渲染图采用 CC BY 4.0。地图数据 © OpenStreetMap contributors，适用 ODbL 1.0。第三方素材及字体许可见源码包 credits 目录。
