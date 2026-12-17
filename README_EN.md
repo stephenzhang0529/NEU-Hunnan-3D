@@ -1,12 +1,12 @@
 # Northeastern University · Hunnan Campus in Blender
 
-**[Download the 07R scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)** · [Gallery](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [Camera map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map) · [Camera index](CAMERAS.md) · [Modeling scripts](src/) · [中文](README.md)
+**[Download the v2 scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)** · [Gallery](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [Camera map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map) · [Camera index](CAMERAS.md) · [Modeling scripts](src/) · [中文](README.md)
 
 [![Aerial view of the library and academic buildings along the campus axis](docs/views/05.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5)
 
 *Camera 05 · Library and academic buildings. Select any preview to open the corresponding gallery view.*
 
-This unofficial Blender and Python reconstruction of Northeastern University’s Hunnan campus in Shenyang brings the campus grounds and selected interiors into one editable scene. The 07R update covers student housing, the service center, campus gates, façades, roof details, crossings, street trees and the waterfront. The gallery was rendered in Cycles.
+This unofficial Blender and Python reconstruction of Northeastern University’s Hunnan campus in Shenyang brings the campus grounds and selected interiors into one editable scene. The v2 update covers student housing, the service center, campus gates, façades, roof details, crossings, street trees and the waterfront. The gallery was rendered in Cycles.
 
 The scene contains **426 cameras** and **47 packed images**. Its visible meshes contain about **36.7 million triangles** when shared mesh data is counted once, before expanding instances.
 
@@ -26,13 +26,13 @@ The scene contains **426 cameras** and **47 packed images**. Its visible meshes 
 
 ## Open and render
 
-Open the [complete scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend) in Blender 4.5 LTS. Save a copy before editing. Units are meters, with +X east and +Y north.
+Open the [complete scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend) in Blender 4.5 LTS. Save a copy before editing. Units are meters, with +X east and +Y north.
 
 In the Text Editor, open **01 · 选择机位和光照.py**. Set `VIEW=14`, keep the pointer over the editor and press **Alt + P**. Press **F12** to render the stadium at night. Try 21 for the library atrium or 60 for the default daytime view. The script sets the camera, lighting, exposure, haze and aspect ratio together. Automatic script execution can stay off.
 
-## Rebuild 07R
+## Rebuild v2
 
-Extract the [source package](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R-source.zip) or use the repository root on Linux. Run the following commands with Blender 4.5.17 LTS, Bash and curl installed.
+Extract the [source package](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2-source.zip) or use the repository root on Linux. Run the following commands with Blender 4.5.17 LTS, Bash and curl installed.
 
 ```bash
 sha256sum --quiet -c INPUTS.sha256
@@ -40,7 +40,7 @@ export BLENDER=/path/to/blender
 bash build.sh
 ```
 
-The build downloads and verifies the [46-camera base scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) and writes `delivery/NEU-Hunnan-07R.blend`. To work offline, supply the base as `baseline.blend`. Existing output is protected. To validate a new build, install the Python 3.12 dependencies in a virtual environment and run the checks.
+The build downloads and verifies the [46-camera base scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) and writes `delivery/NEU-Hunnan-v2.blend`. To work offline, supply the base as `baseline.blend`. Existing output is protected. To validate a new build, install the Python 3.12 dependencies in a virtual environment and run the checks.
 
 ```bash
 python3 -m venv .venv
@@ -52,6 +52,6 @@ See the [build guide](BUILD.md) for module paths, batch rendering and 42 separat
 
 ## Scope and licensing
 
-Some dimensions and details, including the smaller west gate, are estimates. Interiors cover selected spaces. Gallery views come from several rendering passes. Use the 07R scene as the current reference. Please include the camera number and location when [reporting a discrepancy](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues). [Pull requests](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls) are welcome.
+Some dimensions and details, including the smaller west gate, are estimates. Interiors cover selected spaces. Gallery views come from several rendering passes. Use the v2 scene as the current reference. Please include the camera number and location when [reporting a discrepancy](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues). [Pull requests](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls) are welcome.
 
 Code is licensed under [MIT](LICENSE). Models and renders are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where the authors hold the rights. [Map data](credits/ways.json) © OpenStreetMap contributors, ODbL 1.0. Poly Haven assets, fonts, institutional marks and other third-party content retain their respective terms. See [credits](credits/CREDITS.txt).

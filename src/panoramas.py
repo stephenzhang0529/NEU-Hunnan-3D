@@ -1,4 +1,4 @@
-"""360-degree street views from the saved 07R geometry. Run in Blender, without saving changes.
+"""360-degree street views from the saved v2 geometry. Run in Blender, without saving changes.
 Set PANO_SURVEY=1 for the floor and clearance check. Subsequent render jobs use those measured elevations.
 """
 from pathlib import Path

@@ -8,7 +8,7 @@ fi
 export OUT=${OUT:-preview}
 blender=${BLENDER:-blender}
 mkdir -p "$OUT" logs
-model=${MODEL:-delivery/NEU-Hunnan-07R.blend}
+model=${MODEL:-delivery/NEU-Hunnan-v2.blend}
 tag=${TAG:-${OUT##*/}}
 read -ra dev <<< "${GPUS:-0}"
 declare -A list=()

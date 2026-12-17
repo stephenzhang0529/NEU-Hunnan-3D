@@ -12,7 +12,7 @@ def run(f):
  exec(compile((here/(f+'.py')).read_text(),f+'.py','exec'),globals())
 start=time.monotonic();s=bpy.context.scene;D=getdata('controls');site=getdata('footprints')
 assert not s.get('field_study'), 'Open the original v6 file'
-s['field_study']='浑南校区 · 实拍与规划图对照 | 校园修订 7'
+s['field_study']='浑南校区 · 实拍与规划图对照 | 校园修订 v2'
 bpy.context.preferences.filepaths.save_version=0
 R.seed(119077);U=R.uniform;pick=R.choice
 origin=Vector((0,0,0));Z=site['floor']
@@ -75,9 +75,9 @@ viewtext=bpy.data.texts.new('01 · 选择机位和光照.py')
 viewtext.write((here/'view_settings.py').read_text(encoding='utf-8'))
 viewtext.use_module=False
 show(60,s)
-s.name='东北大学 · 浑南校区  |  实景复原 07'
+s.name='东北大学 · 浑南校区  |  实景复原 v2'
 guide=bpy.data.texts.new('00 · 打开与浏览.txt')
-guide.write("""东北大学  /  浑南校区                         07    实景复原
+guide.write("""东北大学  /  浑南校区                         v2    实景复原
 ──────────────────────────────────────────
 本工程在第六版基础上制作。坐标单位为米，正北沿 Y 轴正方向。打开后默认看向生活服务中心北入口。
 在 Text Editor 中选择「01 · 选择机位和光照.py」，将开头的 VIEW 改为机位数字，按 Alt + P 执行。
@@ -126,7 +126,7 @@ for c in s.collection.children:
   stats[c.name]=[len(obs),sum(len(o.data.loops)-2*len(o.data.polygons)for o in obs)]
 report.update(stage=modules,objects=len(s.objects),cameras=sum(o.type=='CAMERA' for o in s.objects),collections=stats,trees=len(forest.objects),packed=sum(bool(im.packed_file) for im in bpy.data.images),render_triangles_added=sum(v[1]for v in stats.values()))
 s['study_triangles']=report['render_triangles_added']
-out=(root/os.environ.get('SAVE','delivery/NEU-Hunnan-07R.blend')).resolve()
+out=(root/os.environ.get('SAVE','delivery/NEU-Hunnan-v2.blend')).resolve()
 assert out!=Path(bpy.data.filepath).resolve()
 out.parent.mkdir(exist_ok=True,parents=True)
 (root/'info'/(out.stem+'-build.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2))

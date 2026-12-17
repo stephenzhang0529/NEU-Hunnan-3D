@@ -1,6 +1,6 @@
 # 东北大学浑南校区 · NEU Hunnan 3D
 
-**[下载 07R 完整工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)**　[在线图集](https://stephenzhang0529.github.io/NEU-Hunnan-3D/)　[机位地图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map)　[机位索引](CAMERAS.md)　[建模源码](src/)　[构建指南](BUILD.md)　[English](README_EN.md)
+**[下载 v2 完整工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)**　[在线图集](https://stephenzhang0529.github.io/NEU-Hunnan-3D/)　[机位地图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map)　[机位索引](CAMERAS.md)　[建模源码](src/)　[构建指南](BUILD.md)　[English](README_EN.md)
 
 [![从东南方向俯瞰图书馆、学馆群与校园中轴](docs/views/05.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5)
 
@@ -8,13 +8,13 @@
 
 这是用 Blender 和 Python 重建的东北大学浑南校区。沿中轴走进图书馆，可以从采光顶下的连桥望向阅览区。穿过生活区，还能看到寝室里的上床下桌、街边的树池和通往田径场的小路。所有预览均由 Cycles 渲染。
 
-07R 把校园外景和室内样段放在同一个可编辑场景里。这一版细化了学生公寓、生活服务中心、校门、学馆立面和屋顶，也调整了道路标线、过街坡口、树列和水岸。工程含 **426 个机位、47 张已打包图像**。按[可见网格数据](data/showcase.json)去重统计，约有 **3,668 万个三角面**，未展开重复实例。
+v2 把校园外景和室内样段放在同一个可编辑场景里。这一版细化了学生公寓、生活服务中心、校门、学馆立面和屋顶，也调整了道路标线、过街坡口、树列和水岸。工程含 **426 个机位、47 张已打包图像**。按[可见网格数据](data/showcase.json)去重统计，约有 **3,668 万个三角面**，未展开重复实例。
 
 ## 浏览、编辑与重建
 
 - **看校园**　打开[全部机位](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#grid)按地名搜索，或在[道路详图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/roads.html)查看路面和标线。
-- **改模型**　用 Blender 4.5 LTS 打开 [NEU-Hunnan-07R.blend](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)。在文本编辑器打开「01 · 选择机位和光照.py」，将 `VIEW` 改为机位编号，按 **Alt + P**，再按 **F12**。试试 14 号夜景，场灯和曝光会随相机一起切换。
-- **从源码重建**　下载[建模源码包](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R-source.zip)，按[构建指南](BUILD.md)运行 `bash build.sh`。脚本自动获取并校验 46 机位底模，再生成 07R。[文件校验值](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/SHA256SUMS)
+- **改模型**　用 Blender 4.5 LTS 打开 [NEU-Hunnan-v2.blend](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)。在文本编辑器打开「01 · 选择机位和光照.py」，将 `VIEW` 改为机位编号，按 **Alt + P**，再按 **F12**。试试 14 号夜景，场灯和曝光会随相机一起切换。
+- **从源码重建**　下载[建模源码包](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2-source.zip)，按[构建指南](BUILD.md)运行 `bash build.sh`。脚本自动获取并校验 46 机位底模，再生成 v2。[文件校验值](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/SHA256SUMS)
 
 ## 红砖立面与室内空间
 
@@ -38,9 +38,9 @@
 
 ## 版本与贡献
 
-07R 对应 [v2.0.0](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0)。主分支包含建模和检查脚本、几何输入、[离线图集](docs/index.html)与[早期单体工程](models/)。完整校园单文件单独发布。旧版[基础生成器](legacy/v1/)和 [46 机位工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0)保留供查阅。
+当前发布版本为 [v2.0.0](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0)。主分支包含建模和检查脚本、几何输入、[离线图集](docs/index.html)与[早期单体工程](models/)。完整校园单文件单独发布。旧版[基础生成器](legacy/v1/)和 [46 机位工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0)保留供查阅。
 
-这是非官方的校园视觉重建。室内仅还原部分代表空间，小西门等缺少清晰资料的区域含推估。图集由不同批次渲染而成，局部细节以 07R 工程为准。
+这是非官方的校园视觉重建。室内仅还原部分代表空间，小西门等缺少清晰资料的区域含推估。图集由不同批次渲染而成，局部细节以 v2 工程为准。
 
 如果你熟悉这里，欢迎在 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 中附上**机位编号、地点和具体差异**，也欢迎提交 [Pull Request](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls)。
 

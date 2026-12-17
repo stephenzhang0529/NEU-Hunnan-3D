@@ -5,7 +5,7 @@ from shapely import Polygon,LineString,Point,box
 root=Path(__file__).resolve().parents[1]
 info=root/'info';out=root/'delivery'/'assets'
 import sys
-tag=sys.argv[1] if len(sys.argv)>1 else 'NEU-Hunnan-07R'
+tag=sys.argv[1] if len(sys.argv)>1 else 'NEU-Hunnan-v2'
 def get(key):return json.loads((info/(tag+'-'+key+'.json')).read_text())
 def load(name):return json.loads(gzip.decompress((info/(name+'.json.gz')).read_bytes()))
 r=load('roads7');site=load('site7');allshapes={}
@@ -130,7 +130,7 @@ def main():
   ['gate','南门',140.29,-521.33,95.5,'小南湖南侧的车道经过南门，两座值班室分列两侧。']
  ]
  config=dict(regions=regions,points=points,hardware=furniture,wide=ca['ortho'],places=places,profiles=route.get('profiles'))
- if tag=='NEU-Hunnan-07R':
+ if tag=='NEU-Hunnan-v2':
   assert len(config['profiles']['heights_mm'])==len(points)
   assert all(len(probes)==6 and all(None not in probe and len(probe)>45 for probe in probes)for probes in config['profiles']['heights_mm'])
  out.mkdir(exist_ok=True,parents=True)

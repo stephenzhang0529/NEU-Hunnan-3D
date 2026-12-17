@@ -1,9 +1,9 @@
-"""Summarize tests on the saved 07R model. All counts come from the current reports."""
+"""Summarize tests on the saved v2 model. All counts come from the current reports."""
 import json,gzip,sys
 from pathlib import Path
 from collections import Counter
 root=Path(__file__).resolve().parents[1];info=root/'info'
-tag=sys.argv[1] if len(sys.argv)>1 else 'NEU-Hunnan-07R'
+tag=sys.argv[1] if len(sys.argv)>1 else 'NEU-Hunnan-v2'
 def get(name):return json.loads((info/(tag+'-'+name+'.json')).read_text())
 def check_model():
     b,c,r,g,a,t,u,street,door,cls,tw,files,lab,fin,front,car,w,dist=[get(k) for k in 'build checks routes gates audit treecheck overlap streets entries class twins package labs finishes frontage cars surface clearance'.split()]

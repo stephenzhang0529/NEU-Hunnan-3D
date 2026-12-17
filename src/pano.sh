@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export OUT=${OUT:-raw/panoramas}
 mkdir -p "$OUT" logs
-model=${MODEL:-delivery/NEU-Hunnan-07R.blend}
+model=${MODEL:-delivery/NEU-Hunnan-v2.blend}
 blender=${BLENDER:-blender}
 tag=${TAG:-${OUT##*/}}
 if [[ ! -s "$model" || ! -e info/lookouts7.json ]]; then
