@@ -25,7 +25,7 @@ a.back-link:hover,a.back-link:focus-visible{color:#271409;background:#ffd0a8;bor
 <header><div><h1>浑南校区 · 南广场上空</h1><small>360°　/　拖动环视　·　滚轮缩放　·　方向键转动</small></div><div class="pano-links"><a class="back-link" href="map.html#01">返回上一级</a><a href="gallery.html">返回影集</a></div></header>
 <div id="notes">正在载入全景…</div>
 <footer><button id="north">图书馆</button><button id="east">向东</button><button id="south">向南</button><button id="paving" title="俯瞰南广场">广场</button><button id="west">向西</button><button id="out">−</button><button id="in">＋</button><button id="full">全屏</button></footer>
-<aside>三维重建　·　© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></aside>
+<aside>三维重建　·　© OpenStreetMap contributors</aside>
 <script>
 const by=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('webgl',{antialias:true,alpha:false}),img=new Image();
 let yaw=0,pitch=-.117,fov=58,drag,ready=false,rot,aspect,angle;

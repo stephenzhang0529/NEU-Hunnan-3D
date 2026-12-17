@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const atlas=window.ATLAS,photos=atlas.views;
 const byId=new Map(photos.map(q=>[q.id,q]));
-const numbers=photos.map(q=>q.id),compares=photos.filter(q=>q.compare).map(q=>q.id);
+const numbers=photos.map(q=>q.id);
 const areas=Array.from(new Set(atlas.subjects.map(s=>s.area)));
 const captions=photos.map(q=>atlas.subjects[q.subject]);
 const subject=q=>atlas.subjects[q.subject],safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -13,17 +13,15 @@ const icon=n=>`<svg aria-hidden="true"><use href="#s-${n}"/></svg>`;
 const limit=(n,a,b)=>Math.min(b,Math.max(a,n));
 const stage=$('stage'),frame=$('frame'),strip=$('strip');
 let page='',mode='tour',route=0,current=null, ids=[], index=0, imgSerial=0, stripKey='', mapReady=false;
-let filter='', priorHash='',lastPlain='',lastCompare='',gridScroll=0,gridMounted=false;
-const compareMode=()=>mode==='compare';
+let filter='',lastPlain='',gridScroll=0,gridMounted=false;
 const hashFor=id=> mode==='tour'? `#tour/${route}/${id}`: mode==='all'?`#${id}`:`#${mode}/${id}`;
 function move(n){if(ids.length) location.hash=hashFor(ids[(index+n+ids.length)%ids.length]);}
 function setPage(which){
  for (const id of ['viewer','archive','map']) $(id).hidden=which!==id;
- const active=which==='viewer'?(compareMode()?'compare':'view'):which==='archive'?'grid':'map';
+ const active=which==='viewer'?'view':which==='archive'?'grid':'map';
  for(const a of document.querySelectorAll('[data-nav]')){
   if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   if(a.dataset.nav==='view')a.href=lastPlain||'#tour/0/60';
-  if(a.dataset.nav==='compare')a.href=lastCompare||'#compare/389';
  }
  if(page!==which){
   if(page==='archive')gridScroll=window.scrollY;
@@ -36,7 +34,7 @@ function options(){
  const o=atlas.walks.map((w,k)=>w.ids.length?`<option value="tour/${k}">${safe(w.title)}</option>`:'');
  $('walk').innerHTML=`<optgroup label="游览路线">${o.join('')}</optgroup>
  <optgroup label="图集"><option value="all">全部机位</option><option value="area">${safe(subject(current).area)}</option>
- <option value="compare">前后对照</option></optgroup>`;
+ </optgroup>`;
  $('walk').value=mode==='tour'?`tour/${route}`:mode;
 }
 function navigate(){
@@ -48,32 +46,28 @@ function navigate(){
  if(part[0]==='map'){
   setPage('map');return map(byId.get(Number(part[1])));
  }
- mode=['tour','compare','area','all'].includes(part[0])?part[0]:/^[0-9]+$/.test(part[0])?'all':'tour';
+ // Preserve bookmarked views without requesting an earlier rendering.
+ if(part[0]==='compare' && byId.has(Number(part[1]))){
+  part.shift();
+  try{history.replaceState(null,'','#'+Number(part[0]));}catch{location.hash='#'+Number(part[0]);}
+ }
+ mode=['tour','area','all'].includes(part[0])?part[0]:/^[0-9]+$/.test(part[0])?'all':'tour';
  const proposed=mode==='tour'?part[2]:(part[1]||part[0]);
  const target=byId.get(Number(proposed));
  if(mode==='tour'){
   route=atlas.walks[Number(part[1])]?.ids.length?Number(part[1]):0;
   ids=atlas.walks[route].ids;
  }else if(mode==='area'&&target)ids=photos.filter(q=>subject(q).area===subject(target).area).map(q=>q.id);
- else if(mode==='compare')ids=compares;
  else {ids=numbers;mode='all';}
  if(!ids.length){ids=numbers;mode='all';}
  index=target&&ids.includes(target.id)?ids.indexOf(target.id):0;
- const old=current;
  current=byId.get(ids[index]);
- if(compareMode()){
-  if(page==='viewer'&&old?.id===current.id&&priorHash&&!priorHash.startsWith('#compare'))lastPlain=priorHash;
-  lastCompare=hashFor(current.id);
- }else lastPlain=hashFor(current.id);
- priorHash=hashFor(current.id);
+ lastPlain=hashFor(current.id);
  setPage('viewer');
  options();
  $('position').textContent=nn(index+1,2)+' / '+nn(ids.length,2);
  $('routeLabel').textContent=mode==='tour'?atlas.walks[route].subtitle:
-  mode==='compare'?'拖动分隔线查看同机位变化':mode==='area'?subject(current).area+' · 按机位编号排列':'按机位编号排列';
- $('compare').hidden=!current.compare;
- $('compare').setAttribute('aria-pressed',String(compareMode()));
- $('compare').querySelector('span').textContent=compareMode()?'单图':'前后对照';
+  mode==='area'?subject(current).area+' · 按机位编号排列':'按机位编号排列';
  $('direct').href=path(current);$('direct').title='打开本版全分辨率 WebP 图片';
  $('toMap').hidden=current.xy.some(r=>r<0||r>100);
  document.title=current.title+' ｜ 东北大学浑南校区';
@@ -84,26 +78,18 @@ function navigate(){
 function describe(q){
  const s=subject(q),parts=q.title.split(' · '),title=parts.at(-1);
  const subtitle=[...new Set([parts[0],s.head])].filter(t=>t!==title&&t!==s.area);
- const refs=s.refs.map(idx=>{
-  const [label,url]=atlas.refs[idx];
-  return `<a href="${safe(url)}" target="_blank" rel="noreferrer" title="${safe(label)}">${safe(label)}${icon('external')}</a>`;
- }).join('');
  $('caption').innerHTML=`<div class="eyebrow"><span>NO. ${nn(q.id)}</span><a href="#grid/${areas.indexOf(s.area)}">${safe(s.area)}</a></div>
  <h1>${safe(title)}</h1>${subtitle.length?`<p class="subhead">${safe(subtitle.join(' · '))}</p>`:''}
- <p class="copy">${safe(s.body)}</p><p class="bound">${safe(s.bound)}</p>
- <div class="sources" aria-label="资料来源">${refs}</div>`;
- $('meta').innerHTML=`<div><span class="measure">${q.wh[0]} × ${q.wh[1]}</span><b class="measure">${q.ortho?'正射投影':q.lens+' mm'}</b><span>Cycles${q.edition?' · '+safe(q.edition):''}</span></div>
- <div><a href="#area/${q.id}">${icon('grid')} 看${safe(s.area)}全组</a>
- ${compareMode()?`<a href="${path(q,'before')}" target="_blank" rel="noopener">旧版大图 ${icon('external')}</a>`:'<a href="review/references.html">实景依据 '+icon('external')+'</a>'}</div>`;
+ <p class="copy">${safe(s.body)}</p><p class="bound">${safe(s.bound)}</p>`;
+ $('meta').innerHTML=`<div><span class="measure">${q.wh[0]} × ${q.wh[1]}</span><b class="measure">${q.ortho?'正射投影':q.lens+' mm'}</b><span>Cycles</span></div>
+ <div><a href="#area/${q.id}">${icon('grid')} 看${safe(s.area)}全组</a></div>`;
  $('story').scrollTop=0;
 }
 function showPhoto(q){
  const serial=++imgSerial;
- const status=$('imageState'),photo=$('photo'),prior=$('prior');
- $('poster').src=path(q,'thumbs');photo.hidden=true;prior.hidden=true;
+ const status=$('imageState'),photo=$('photo');
+ $('poster').src=path(q,'thumbs');photo.hidden=true;
  status.hidden=true;
- $('divider').hidden=!compareMode();
- $('slider').value=50;
  resetFit();fitFrame();
  const timer=setTimeout(()=>{if(serial===imgSerial){status.textContent='载入大图…';status.hidden=false;}},660);
  function load(target,dir,alt){
@@ -116,8 +102,6 @@ function showPhoto(q){
   });
  }
  const waits=[load(photo,'views',q.title)];
- if(compareMode())waits.push(load(prior,'before','第六版 · '+q.title));
- else prior.removeAttribute('src');
  Promise.all(waits).then(()=>{
   if(serial===imgSerial){status.hidden=true;applyTransform();}
  }).catch(()=>{
@@ -149,13 +133,10 @@ $('walk').onchange=e=>{
  const value=e.target.value;
  if(value==='all')location.hash='#'+current.id;
  else if(value==='area')location.hash='#area/'+current.id;
- else if(value==='compare')location.hash='#compare/'+(current.compare?current.id:compares[0]);
  else location.hash='#'+value+'/'+atlas.walks[+value.split('/')[1]].ids[0];
 };
-$('compare').onclick=()=>{location.hash=compareMode()?(lastPlain.endsWith('/'+current.id)||lastPlain==='#'+current.id?lastPlain:'#'+current.id):'#compare/'+current.id;};
 $('toMap').onclick=()=>{location.hash='#map/'+current.id;};
 let scale=1,x=0,y=0;
-const slider=$('slider');
 function resetFit(){scale=1;x=0;y=0;applyTransform();}
 function fitFrame(){
  if(!current||page!=='viewer')return;
@@ -170,13 +151,6 @@ function applyTransform(){
  stage.classList.toggle('zoomed',scale>1);
  $('fit').textContent=Math.round(scale*100)+'%';
  $('minus').disabled=scale<=1;$('plus').disabled=scale>=8;
- if(compareMode()){
-  const value=+slider.value;
-  $('divider').style.setProperty('--cut',value+'%');
-  // Clip only the earlier rendering. The split stays aligned to the screen when the images move.
-  const split=limit((value-50-100*x/Math.max(1,frame.clientWidth))/scale+50,0,100);
-  $('prior').style.clipPath=`inset(0 ${100-split}% 0 0)`;
- }
 }
 function zoomBy(f,cx,cy){
  const rect=frame.getBoundingClientRect();
@@ -186,12 +160,6 @@ function zoomBy(f,cx,cy){
  x=px-(px-x)*next/scale;y=py-(py-y)*next/scale;
  scale=next;applyTransform();
 }
-function setCut(clientX){
- const rect=frame.getBoundingClientRect();
- slider.value=limit(100*(clientX-rect.left)/rect.width,0,100);
- applyTransform();
-}
-slider.oninput=applyTransform;
 $('fit').onclick=resetFit;
 $('minus').onclick=()=>zoomBy(1/1.5);
 $('plus').onclick=()=>zoomBy(1.5);
@@ -200,7 +168,6 @@ frame.addEventListener('wheel',e=>{
  e.preventDefault();zoomBy(Math.exp(-limit(e.deltaY*(e.deltaMode===1?16:1),-200,200)*.0028),e.clientX,e.clientY);
 },{passive:false});
 frame.ondblclick=e=>{
- if(e.target===slider)return;
  if(scale>1)resetFit();else zoomBy(2.5,e.clientX,e.clientY);
 };
 let drag=null;
@@ -217,17 +184,13 @@ frame.addEventListener('pointerdown',e=>{
   drag={action:'pinch',dist:span()};return;
  }
  if(fingers.size>2)return;
- const action=compareMode()&&(e.target===slider||scale===1)?'cut':scale>1?'pan':'swipe';
+ const action=scale>1?'pan':'swipe';
  drag={action,x0:e.clientX,y0:e.clientY,x,y};
- if(action==='cut'){
-  e.preventDefault();slider.focus({preventScroll:true});setCut(e.clientX);
- }
  if(action==='pan')frame.classList.add('dragging');
 });
 frame.addEventListener('pointermove',e=>{
  if(!drag||!fingers.has(e.pointerId))return;
  fingers.set(e.pointerId,[e.clientX,e.clientY]);
- if(drag.action==='cut')setCut(e.clientX);
  if(drag.action==='pan'){
   x=drag.x+e.clientX-drag.x0;y=drag.y+e.clientY-drag.y0;applyTransform();
  }
@@ -276,12 +239,12 @@ document.addEventListener('keydown',e=>{
  }
  e.preventDefault();
 });
-let areaKey='',onlyCompare=false,lastGrid='';
+let areaKey='',lastGrid='';
 function archive(part){
  document.title='全部机位 ｜ 东北大学浑南校区';
  const key=part[1]??'';
  if(key!==lastGrid){
-  filter='';onlyCompare=false;$('query').value='';$('only').checked=false;gridScroll=0;
+  filter='';$('query').value='';gridScroll=0;
   gridMounted=false;
  }
  lastGrid=key;
@@ -299,19 +262,18 @@ function cards(){
  const number=/^#?\d+$/.test(word)?Number(word.replace('#','')):null;
  const results=photos.filter((q,i)=>{
   const s=captions[i];
-  if((onlyCompare&&!q.compare)||(areaKey&&s.area!==areaKey))return false;
+  if(areaKey&&s.area!==areaKey)return false;
   if(number!==null)return q.id===number;
   return !word||normalize(s.area+s.head+q.title).includes(word);
  });
  $('count').textContent=`${results.length} / ${photos.length} 个机位`;
- $('cards').innerHTML=results.map(q=>`<a class="card" href="${onlyCompare?'#compare/':areaKey?'#area/':'#'}${q.id}" title="${safe(q.title)}">
- <span class="cardpic"><img src="${path(q,'thumbs')}" alt="" loading="lazy" decoding="async">${q.compare?icon('compare'):''}</span>
+ $('cards').innerHTML=results.map(q=>`<a class="card" href="${areaKey?'#area/':'#'}${q.id}" title="${safe(q.title)}">
+ <span class="cardpic"><img src="${path(q,'thumbs')}" alt="" loading="lazy" decoding="async"></span>
  <span class="cap"><b>${nn(q.id)}</b><span>${safe(q.title)}</span></span></a>`).join('')
  ||`<div class="empty"><p>未找到匹配的机位</p><button id="clear">清除筛选</button></div>`;
- if($('clear'))$('clear').onclick=()=>{$('query').value='';filter='';$('only').checked=false;onlyCompare=false;if(areaKey)location.hash='#grid';else cards();};
+ if($('clear'))$('clear').onclick=()=>{$('query').value='';filter='';if(areaKey)location.hash='#grid';else cards();};
 }
 $('query').oninput=e=>{filter=e.target.value.trim();cards();};
-$('only').onchange=e=>{onlyCompare=e.target.checked;cards();};
 $('places').onclick=e=>{
  const el=e.target.closest('button');if(!el)return;
  const area=areas[Number(el.dataset.a)]||'';
@@ -347,7 +309,7 @@ function map(q){
   marker.innerHTML=q.heading===null?'•':`<i style="transform:rotate(${q.heading}deg)">↑</i>`;
   $('pins').append(marker);
   const desc=q.heading===null?'垂直向下':`方位角 ${q.heading.toFixed(1)}°`;
-  const home=priorHash.endsWith('/'+q.id)||priorHash==='#'+q.id?priorHash:'#'+q.id;
+  const home=lastPlain.endsWith('/'+q.id)||lastPlain==='#'+q.id?lastPlain:'#'+q.id;
   info.innerHTML=`<img src="${path(q,'thumbs')}" alt=""><strong>机位 ${nn(q.id)} &nbsp;·&nbsp; ${safe(q.title)}</strong>
   绿色标记为相机位置，${desc}。<br>高度 ${q.z.toFixed(2)} 米，以模型原点为基准。
   <a href="${home}">返回此机位 ${icon('next')}</a><a href="#map">隐藏机位标记</a>`;

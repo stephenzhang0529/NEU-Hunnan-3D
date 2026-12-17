@@ -4,25 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="从宿舍街、教学区到溪流与小南湖，按地点浏览东北大学浑南校区 Blender 场景，查看同机位对照、实景依据与复核记录。">
+<meta name="description" content="从宿舍街、教学区到溪流与小南湖，按地点浏览东北大学浑南校区 Blender 场景，探索校园地图、建筑内景和道路细节。">
 <title>东北大学 · 浑南校区 ｜ 建筑与道路图集</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script defer src="assets/data.js"></script>
-<script defer src="assets/gallery.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=07r2">
+<script defer src="assets/data.js?v=07r2"></script>
+<script defer src="assets/gallery.js?v=07r2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <symbol id="s-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="s-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-<symbol id="s-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
 <symbol id="s-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="s-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
 <symbol id="s-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
 <symbol id="s-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></symbol>
 <symbol id="s-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="s-external" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
-<symbol id="s-compare" viewBox="0 0 24 24"><path d="M9 4H3v16h6m6 0h6V4h-6m-3-2v20"/></symbol>
 <symbol id="s-pin" viewBox="0 0 24 24"><path d="M12 22s-7.3-7.6-7.3-13A7.3 7.3 0 0 1 19.3 9C19.3 14.4 12 22 12 22Z"/><circle cx="12" cy="9" r="2.6"/></symbol>
 <symbol id="s-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
 <symbol id="s-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
@@ -31,20 +29,19 @@
 <div class="band">
   <a class="brand" href="#tour/0/60"><img width="45" height="42" alt="" src="assets/mark.svg"><div>东北大学 · 浑南校区<small>HUNNAN CAMPUS &nbsp;/&nbsp; SHENYANG</small></div></a>
   <nav id="nav" aria-label="主导航">
-    <a href="#tour/0/60" data-nav="view">图集</a><a href="#grid" data-nav="grid">全部机位</a><a href="#map" data-nav="map">校园地图</a><a href="#compare/389" data-nav="compare">前后对照</a><a href="review/index.html">复核记录</a>
+    <a href="#tour/0/60" data-nav="view">图集</a><a href="#grid" data-nav="grid">全部机位</a><a href="#map" data-nav="map">校园地图</a>
   </nav>
-  <a class="project" href="https://github.com/stephenzhang0529/NEU-Hunnan-3D">GitHub 项目 ↗</a>
+  <a class="project" href="roads.html">道路详图</a>
 </div>
 </header>
 <main class="wrap">
-<noscript>请开启 JavaScript 使用地图与对照功能。</noscript>
+<noscript>请开启 JavaScript 使用地图与图集功能。</noscript>
 <section id="viewer" aria-label="单图浏览" hidden>
   <div class="heading">
     <div class="trail"><select aria-label="选择游览路线" id="walk"></select>
      <span id="position"></span><span class="trailnote" id="routeLabel"></span></div>
     <div class="head-actions">
       <button type="button" id="toMap"><svg><use href="#s-pin"/></svg>机位</button>
-      <button type="button" id="compare"><svg><use href="#s-compare"/></svg><span>前后对照</span></button>
       <a id="direct" target="_blank" rel="noopener">大图 <svg><use href="#s-external"/></svg></a>
     </div>
   </div>
@@ -54,12 +51,6 @@
         <div id="scene">
          <img id="poster" alt="" draggable="false"/>
          <img id="photo" alt="" draggable="false"/>
-         <img id="prior" alt="" draggable="false" hidden/>
-        </div>
-        <div id="divider" hidden>
-          <span class="tag left">原版 · 06</span><span class="tag right">本版 · 07</span>
-          <div id="line"><span>‹&nbsp; ›</span></div>
-          <input id="slider" type="range" min="0" max="100" value="50" aria-label="滑动对照新旧版本">
         </div>
         <span id="imageState" role="status" hidden></span>
       </div>
@@ -86,7 +77,7 @@
   <div class="pageheading"><div><div class="kicker">IMAGE INDEX &nbsp;/&nbsp; 07</div><h1>按地点看校园</h1></div>
   <label class="search"><svg><use href="#s-find"/></svg><input id="query" type="search" placeholder="地点、细节或机位号" aria-label="搜索地点、细节或机位号"></label></div>
   <div id="places"></div>
-  <div class="results"><span id="count" role="status"></span><label><input id="only" type="checkbox"> 仅看有前后对照的机位</label></div>
+  <div class="results"><span id="count" role="status"></span></div>
   <div id="cards"></div>
 </section>
 <section id="map" hidden>
@@ -98,6 +89,6 @@
   </div>
 </section>
 <footer><span>浑南校区建筑与道路 &nbsp;·&nbsp; 第七版<span id="draft"></span></span>
-  <div><a href="map.html#01">旧版地图</a><a href="Library/panorama.html">图书馆全景</a><a href="panorama.html">校园全景</a><a href="roads.html">道路详图</a><a href="review/references.html">实景依据</a><a href="review/index.html">复核与使用说明</a><a href="review/CREDITS.txt">素材署名</a></div></footer>
+  <div><a href="map.html#01">旧版地图</a><a href="Library/panorama.html">图书馆全景</a><a href="panorama.html">校园全景</a><a href="roads.html">道路详图</a><a href="credits.html">素材署名</a></div></footer>
 </main>
 </body></html>

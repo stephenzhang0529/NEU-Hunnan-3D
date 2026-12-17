@@ -202,7 +202,7 @@ function background(){
  const source=$('base').value;
  const bg=$('background');bg.style.display=source==='off'?'none':'';
  if(source==='off')return;
- bg.setAttribute('href',source==='local'&&aerial?aerial:source==='before'?'before/414.webp':'views/414.webp');
+ bg.setAttribute('href',source==='local'&&aerial?aerial:'views/414.webp');
 }
 $('base').onchange=background;
 $('file').onchange=e=>{
