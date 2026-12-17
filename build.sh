@@ -1,36 +1,19 @@
 #!/usr/bin/env bash
-# Generate a clean working tree and keep the sources read-only.
+# Rebuild the 07R campus from the public 46-camera scene.
 set -euo pipefail
 cd "$(dirname "$0")"
-blender="$(command -v "${BLENDER:-blender}")" || { echo 'Install Blender 4.5 LTS or set BLENDER to its absolute path.' >&2; exit 1; }
-blender="$(realpath "$blender")"
-mkdir -p build
-work="$(mktemp -d "$PWD/build/campus.XXXXXX")"
-echo "Working directory: $work"
-mkdir "$work/base"
-cp src/*.py src/*.txt src/Han.ttf "$work/"
-cp src/base/*.py src/base/CREDITS.txt src/base/ways.json "$work/base/"
-cp LICENSE CREDITS.txt "$work/"
-python3 src/base/assets.py
-ln -s "$PWD/src/base/assets" "$work/base/assets"
-cd "$work"
-unset BASE DRAFT QUICK DETAIL RELIEF
-run_blender() {
-    "$blender" --background --factory-startup --disable-autoexec "$@"
-}
-# Pass exit-code settings before -P, since Blender processes flags in order.
-stage() {
-    local script="$1"
-    shift
-    run_blender "$@" --python-exit-code 1 -P "$script.py" > "$script.log" 2>&1 || { tail -35 "$script.log" >&2; exit 1; }
-    echo "Completed $script"
-}
-(cd base && stage build)
-stage library base/NEU-Hunnan.blend
-mv NEU-Hunnan.blend interior.blend
-stage upgrade interior.blend
-stage audit NEU-Hunnan.blend
-for task in isolate stand_only lab_only pair; do
-    stage "$task" NEU-Hunnan.blend
-done
-echo "Campus and standalone buildings are in $work"
+if [[ -e delivery/NEU-Hunnan-07R.blend || -L delivery/NEU-Hunnan-07R.blend ]]; then
+  echo 'Output already exists. Use a fresh directory to protect your changes.' >&2
+  exit 2
+fi
+export BLENDER="${BLENDER:-blender}"
+command -v "$BLENDER" >/dev/null || { echo 'Set BLENDER to the Blender 4.5 LTS executable.' >&2; exit 2; }
+if [[ ! -e baseline.blend && ! -L baseline.blend ]]; then
+  tmp=$(mktemp ./baseline.XXXXXXXX)
+  trap 'rm -f -- "$tmp"' EXIT
+  curl -fL --retry 3 --proto '=https' -o "$tmp" \
+    'https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend'
+  echo "c4da11c0c7ae892068db81826d0b17738d7eb8390400e2e9c17161c8e250b528  $tmp" | sha256sum -c -
+  ln "$tmp" baseline.blend
+fi
+bash src/rebuild.sh

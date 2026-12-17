@@ -63,7 +63,7 @@ def make(name,c,rough=.6,metal=0,tex=None,scale=1,bump=.0,emit=0,noise=None):
   v=node('VectorMath',-1140,30);v.operation='SCALE';v.inputs['Scale'].default_value=1/scale;L(geo.outputs['Position'],v.inputs[0])
   if tex:
    def image(k,h,y):
-    texn=node('TexImage',-920,y);texn.image=bpy.data.images.load(str(base/'base'/'assets'/k),check_existing=True)
+    texn=node('TexImage',-920,y);texn.image=bpy.data.images.load(str(base/'assets'/k),check_existing=True)
     if h:texn.image.colorspace_settings.name='Non-Color'
     texn.projection='BOX';L(v.outputs[0],texn.inputs[0]);return texn.outputs[0]
    fac=image(tex+'.jpg',False,200);bh=image(tex+'_h.jpg',True,-170)

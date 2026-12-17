@@ -1,54 +1,47 @@
 # 东北大学浑南校区 · NEU Hunnan 3D
 
-**[下载完整校园 .blend · 441.3 MB](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)**　[渲染指南](BUILD.md)　[独立建筑](models/)　[English](README_EN.md)
+**[下载 07R 完整工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)**　[在线图集](https://stephenzhang0529.github.io/NEU-Hunnan-3D/)　[机位地图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map)　[机位索引](CAMERAS.md)　[建模源码](src/)　[构建指南](BUILD.md)　[English](README_EN.md)
 
-![从东南方向看图书馆与学馆群](docs/media/05.jpg)
+[![生活服务中心北入口，阳光照在红砖竖肋与门廊上](docs/views/60.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#60)
 
-这是一份用 Blender 和 Python 重建沈阳东北大学浑南校区的非官方作品。沿着中轴步行，既能看到各座学馆的屋顶和院落，也能走进图书馆的五层公共空间。画面由 Cycles 渲染，部分建筑、室内陈设和景观根据公开资料推估，仅供视觉创作。
+*60 号机位 · 生活服务中心北入口。点击图片进入相同视角。*
 
-## 从这里开始
+这是用 Blender 和 Python 重建的东北大学浑南校区。沿中轴走进图书馆，可以从采光顶下的连桥望向阅览区。穿过生活区，还能看到寝室里的上床下桌、街边的树池和通往田径场的小路。所有预览均由 Cycles 渲染。
 
-- **编辑完整校园**　从上方链接直接下载一个文件，用 Blender 4.5 LTS 打开即可。46 个预置机位之外，也可以添加新相机和漫游路径。47 张图像已打包。修改前建议先另存副本。
+07R 把校园外景和室内样段放在同一个可编辑场景里。这一版细化了学生公寓、生活服务中心、校门、学馆立面和屋顶，也调整了道路标线、过街坡口、树列和水岸。工程含 **426 个机位、47 张已打包图像**。按[可见网格数据](data/showcase.json)去重统计，约有 **3,668 万个三角面**，未展开重复实例。
 
-- **看校园**　打开[浑南校区互动地图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/)，选择校园地点，浏览 46 个机位、南广场和图书馆中庭的全景。下载仓库后也可打开 [docs/index.html](docs/index.html) 离线浏览。
-- **编辑建筑**　从下表下载单体文件，建议用 Blender 4.5 LTS 打开。模型已打包所用图像，无需先运行建模脚本。
-- **从源码构建**　按 [构建指南](BUILD.md) 在本机生成 38 机位的基础场景和独立图书馆。所有场景均使用局部米制坐标，+X 朝东，+Y 朝北。
+## 浏览、编辑与重建
 
-| 可直接下载的工程 | 内容 | 文件大小 |
-| --- | --- | ---: |
-| **[完整校园（NEU-Hunnan.blend）](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)** | 全校建筑与景观、图书馆五层内景、46 个预设机位和 47 张已打包图像 | 441.3 MB |
-| [西看台](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/WestStand.blend) | 膜结构、看台座席、通道与门窗 | 23.9 MB |
-| [一号综合实验楼 B 座](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/LabB.blend) | 高低两翼和中央退台，按规划方案重建 | 28.9 MB |
-| [一号教学楼与学生活动中心](https://github.com/stephenzhang0529/NEU-Hunnan-3D/raw/main/models/SouthBuildings.blend) | 阶梯教室群、教学翼与分级屋面 | 30.8 MB |
+- **看校园**　打开[全部机位](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#grid)按地名搜索，或在[道路详图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/roads.html)查看路面和标线。
+- **改模型**　用 Blender 4.5 LTS 打开 [NEU-Hunnan-07R.blend](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)。在文本编辑器打开「01 · 选择机位和光照.py」，将 `VIEW` 改为机位编号，按 **Alt + P**，再按 **F12**。试试 14 号夜景，场灯和曝光会随相机一起切换。
+- **从源码重建**　下载[建模源码包](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R-source.zip)，按[构建指南](BUILD.md)运行 `bash build.sh`。脚本自动获取并校验 46 机位底模，再生成 07R。[文件校验值](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/SHA256SUMS)
 
-[模型 SHA-256 校验值](models/SHA256SUMS)
+## 从中轴到教室
 
-## 走进图书馆
-
-![图书馆中庭与采光顶](docs/media/21.jpg)
-
-| 二层服务大厅 | 四层藏阅空间 |
+| 05 · 图书馆与学馆群 | 21 · 图书馆中庭 |
 | --- | --- |
-| ![二层服务大厅](docs/media/23.jpg) | ![书架与阅览座席](docs/media/25.jpg) |
+| [![中轴俯瞰](docs/thumbs/05.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5) | [![图书馆中庭的连桥和采光顶](docs/thumbs/21.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#21) |
+| **100 · 一号教学楼阶梯教室** | **415 · 计算机教室** |
+| [![阶梯教室的连排桌椅和斜墙门](docs/thumbs/100.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#100) | [![窗边的计算机座席](docs/thumbs/415.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#415) |
+| **146 · 华天馆** | **242 · 一号教学楼花式砌砖** |
+| [![华天馆的树形灯和弧形展柜](docs/thumbs/146.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#146) | [![红砖墙局部](docs/thumbs/242.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#242) |
 
-## 从砖墙到看台
+## 从生活区到田径场
 
-| 学馆红砖立面 | 建筑学馆天窗 |
+| 73 · 一号公寓寝室样段 | 341 · 溪涧小桥 |
 | --- | --- |
-| ![陶板与窗洞](docs/media/10.jpg) | ![三角天窗投影](docs/media/45.jpg) |
-| **西看台白天** | **西看台夜景** |
-| ![西看台斜视](docs/media/12.jpg) | ![西看台夜景](docs/media/14.jpg) |
+| [![上床下桌和窗边暖气](docs/thumbs/73.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#73) | [![垂柳下的溪涧小桥](docs/thumbs/341.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#341) |
 
-## 完整工程与程序化构建版
+[![田径场夜景，灯光照亮膜结构和看台](docs/views/14.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#14)
 
-影集选自 46 机位的展示版。[展示版统计](data/showcase.json) 记录了约 2115 万个三角面、19690 个植被实例和 47 张打包图像。统计网格时排除了预览树冠，未展开重复实例和修改器。
+*14 号机位 · 田径场夜景*
 
-主分支的建模源码以 38 机位版本为基础，保留校园建筑、体育设施、图书馆内景、道路和植被生成程序。它省略校徽、手写校名轮廓及后续基于影像配准的道路和三栋楼细化数据。部分屋面和场地会与影集有差异。需要修改影集中的校园时，请直接下载 [Release](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) 中的完整工程。主分支的 Download ZIP 只包含源码、单体工程和预览。未提供原始卫星图、参考照片、现场视频或 8K 渲染原图。
+## 版本与贡献
 
-如果单文件下载受限，可以下载[分卷备份](https://github.com/stephenzhang0529/NEU-Hunnan-3D/archive/refs/heads/campus-v1.zip)，解压后按[还原说明](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/README.md)合并。完整工程校验值见 [SHA-256](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend.sha256)。
+07R 对应 [v2.0.0](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0)。主分支包含建模和检查脚本、几何输入、[离线图集](docs/index.html)与[早期单体工程](models/)。完整校园单文件单独发布。旧版[基础生成器](legacy/v1/)和 [46 机位工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0)保留供查阅。
 
-## 贡献和授权
+这是非官方的校园视觉重建。室内仅还原部分代表空间，小西门等缺少清晰资料的区域含推估。图集由不同批次渲染而成，局部细节以 07R 工程为准。
 
-欢迎提出 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 或 [Pull Requests](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls)。
+如果你熟悉这里，欢迎在 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 中附上**机位编号、地点和具体差异**，也欢迎提交 [Pull Request](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls)。
 
-项目代码使用 [MIT](LICENSE)。作者有权授权的模型与渲染图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再利用时请署名并注明修改。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[局部数据](src/base/ways.json) 遵循 ODbL 1.0。材质、植被和天空来自 [Poly Haven](https://polyhaven.com/license)。字体和其他第三方资料保留各自许可，详见 [CREDITS.txt](CREDITS.txt)。
+代码采用 [MIT](LICENSE) 许可。作者有权授权的模型与渲染图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再利用请署名并注明修改。[地图数据](credits/ways.json) © OpenStreetMap contributors，遵循 ODbL 1.0。部分材质、植被和天空来自 Poly Haven。字体、校标及其他第三方内容保留各自权利，详见 [素材与署名](credits/CREDITS.txt)。

@@ -1,13 +1,57 @@
-# NEU Hunnan 3D
+# Northeastern University · Hunnan Campus in Blender
 
-**[Download the full Blender scene · 441.3 MB](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)** · [中文](README.md) · [Blender models](models/) · [Build guide](BUILD.md) · [Credits](CREDITS.txt)
+**[Download the 07R scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)** · [Gallery](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [Camera map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map) · [Camera index](CAMERAS.md) · [Modeling scripts](src/) · [中文](README.md)
 
-![The library atrium](docs/media/21.jpg)
+[![Sunlit brick fins at the north entrance of the student service center](docs/views/60.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#60)
 
-An unofficial Blender reconstruction of Northeastern University's Hunnan campus in Shenyang, China. Dimensions, planting and parts of the interiors are estimates. The project is intended for visual exploration.
+*Camera 60 · Student service center. Select any preview to open the corresponding gallery view.*
 
-Explore the [interactive campus map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) with 46 views and panoramas of the south plaza and library atrium. For offline access, download the repository and open [docs/index.html](docs/index.html). Three editable Blender projects in [models](models/) cover the west grandstand, laboratory B and two buildings on the south side of campus.
+This unofficial Blender and Python reconstruction of Northeastern University’s Hunnan campus in Shenyang brings the campus grounds and selected interiors into one editable scene. The 07R update covers student housing, the service center, campus gates, façades, roof details, crossings, street trees and the waterfront. The gallery was rendered in Cycles.
 
-The public generator targets 38 cameras. Gallery images were selected from a later 46-camera scene. The complete scene is available as a separate Release download with 47 packed images. The source generator omits later imagery-based adjustments and university insignia. Roofs, roads and landscaping therefore differ between versions. No source imagery, video or 8K masters are distributed. Third-party marks and designs in the model are excluded from the license.
+The scene contains **426 cameras** and **47 packed images**. Its visible meshes contain about **36.7 million triangles** when shared mesh data is counted once, before expanding instances.
 
-The project code uses the [MIT license](LICENSE). Original model and rendering contributions are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent that the contributors hold those rights. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. See [credits](CREDITS.txt) for attribution, source links and third-party terms.
+## Explore the campus
+
+| 05 · Library and academic buildings | 21 · Library atrium |
+| --- | --- |
+| [![Aerial view](docs/thumbs/05.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5) | [![Atrium bridges and skylight](docs/thumbs/21.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#21) |
+| **100 · Lecture hall** | **415 · Computer lab** |
+| [![Tiered lecture hall](docs/thumbs/100.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#100) | [![Computer desks](docs/thumbs/415.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#415) |
+| **146 · Huatian exhibition hall** | **242 · Projecting brickwork** |
+| [![Tree-shaped light and curved display cases](docs/thumbs/146.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#146) | [![Brickwork detail](docs/thumbs/242.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#242) |
+| **73 · Dormitory room study** | **341 · Footbridge** |
+| [![Loft beds and desks](docs/thumbs/73.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#73) | [![Footbridge under the willows](docs/thumbs/341.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#341) |
+
+[![Camera 14, stadium lights at night](docs/views/14.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#14)
+
+## Open and render
+
+Open the [complete scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend) in Blender 4.5 LTS. Save a copy before editing. Units are meters, with +X east and +Y north.
+
+In the Text Editor, open **01 · 选择机位和光照.py**. Set `VIEW=14`, keep the pointer over the editor and press **Alt + P**. Press **F12** to render the stadium at night. Try 21 for the library atrium or 60 for the default daytime view. The script sets the camera, lighting, exposure, haze and aspect ratio together. Automatic script execution can stay off.
+
+## Rebuild 07R
+
+Extract the [source package](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R-source.zip) or use the repository root on Linux. Run the following commands with Blender 4.5.17 LTS, Bash and curl installed.
+
+```bash
+sha256sum --quiet -c INPUTS.sha256
+export BLENDER=/path/to/blender
+bash build.sh
+```
+
+The build downloads and verifies the [46-camera base scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) and writes `delivery/NEU-Hunnan-07R.blend`. To work offline, supply the base as `baseline.blend`. Existing output is protected. To validate a new build, install the Python 3.12 dependencies in a virtual environment and run the checks.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+PYTHON="$PWD/.venv/bin/python" bash src/validate.sh
+```
+
+See the [build guide](BUILD.md) for module paths, batch rendering and 42 separate panorama positions. The [release](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0) includes download checksums. The [earlier generator](legacy/v1/) and [standalone models](models/) remain available.
+
+## Scope and licensing
+
+Some dimensions and details, including the smaller west gate, are estimates. Interiors cover selected spaces. Gallery views come from several rendering passes. Use the 07R scene as the current reference. Please include the camera number and location when [reporting a discrepancy](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues). [Pull requests](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls) are welcome.
+
+Code is licensed under [MIT](LICENSE). Models and renders are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where the authors hold the rights. [Map data](credits/ways.json) © OpenStreetMap contributors, ODbL 1.0. Poly Haven assets, fonts, institutional marks and other third-party content retain their respective terms. See [credits](credits/CREDITS.txt).
