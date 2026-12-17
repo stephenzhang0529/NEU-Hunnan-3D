@@ -2,9 +2,9 @@
 
 **[Download the 07R scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-07R.blend)** · [Gallery](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [Camera map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map) · [Camera index](CAMERAS.md) · [Modeling scripts](src/) · [中文](README.md)
 
-[![Sunlit brick fins at the north entrance of the student service center](docs/views/60.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#60)
+[![Aerial view of the library and academic buildings along the campus axis](docs/views/05.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5)
 
-*Camera 60 · Student service center. Select any preview to open the corresponding gallery view.*
+*Camera 05 · Library and academic buildings. Select any preview to open the corresponding gallery view.*
 
 This unofficial Blender and Python reconstruction of Northeastern University’s Hunnan campus in Shenyang brings the campus grounds and selected interiors into one editable scene. The 07R update covers student housing, the service center, campus gates, façades, roof details, crossings, street trees and the waterfront. The gallery was rendered in Cycles.
 
@@ -12,9 +12,9 @@ The scene contains **426 cameras** and **47 packed images**. Its visible meshes 
 
 ## Explore the campus
 
-| 05 · Library and academic buildings | 21 · Library atrium |
+| 60 · Student service center | 21 · Library atrium |
 | --- | --- |
-| [![Aerial view](docs/thumbs/05.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5) | [![Atrium bridges and skylight](docs/thumbs/21.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#21) |
+| [![Sunlit brick fins at the student service center](docs/thumbs/60.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#60) | [![Atrium bridges and skylight](docs/thumbs/21.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#21) |
 | **100 · Lecture hall** | **415 · Computer lab** |
 | [![Tiered lecture hall](docs/thumbs/100.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#100) | [![Computer desks](docs/thumbs/415.jpg)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#415) |
 | **146 · Huatian exhibition hall** | **242 · Projecting brickwork** |
