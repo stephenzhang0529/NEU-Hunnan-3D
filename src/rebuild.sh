@@ -2,7 +2,7 @@
 # Linux, Blender 4.5.17 LTS. Run in a fresh copy of the rebuild directory.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-scene=delivery/NEU-Hunnan-07R.blend
+scene=delivery/NEU-Hunnan-v2.blend
 base=baseline.blend
 blender=${BLENDER:-blender}
 if [[ -e "$scene" || -L "$scene" ]]; then
@@ -23,5 +23,5 @@ export SAVE="$scene"
 # Send Blender's output to the terminal as well as to the log. pipefail propagates build errors.
 "$blender" -b "$base" --disable-autoexec -t "${THREADS:-20}" --python-exit-code 1 -P src/build.py 2>&1 | tee logs/rebuild.log
 test -s "$scene"
-sha256sum "$scene" > info/NEU-Hunnan-07R.sha256
+sha256sum "$scene" > info/NEU-Hunnan-v2.sha256
 echo '已创建新工程。运行 bash src/validate.sh 可重新加载并复核。'

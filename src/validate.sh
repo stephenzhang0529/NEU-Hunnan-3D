@@ -7,7 +7,7 @@ case "${1:-}" in
   --blender-only) mode=blender; shift ;;
   --reports-only) mode=reports; shift ;;
 esac
-model=${1:-delivery/NEU-Hunnan-07R.blend}
+model=${1:-delivery/NEU-Hunnan-v2.blend}
 tag=$(basename "$model" .blend)
 if [[ ( "$mode" != reports && ! -s "$model" ) || ! -s "info/$tag-build.json" ]]; then
   printf '缺少工程或构建记录，请先运行 src/build.py\n' >&2

@@ -1,10 +1,10 @@
-# 07R 工程与建模指南
+# v2 工程与建模指南
 
 [在线图集](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [发布文件](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0) · [English quick start](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/main/README_EN.md)
 
 ## 在 Blender 中浏览
 
-用 Blender 4.5 LTS 打开 `NEU-Hunnan-07R.blend`，另存副本后再编辑。场景以米为单位，+X 朝东，+Y 朝北。默认相机为 **60 号生活服务中心北入口**，画幅为 2560 × 1440。47 张图像已打包。视口中的简化树冠用于减轻交互负担，Cycles 渲染时会显示枝叶。
+用 Blender 4.5 LTS 打开 `NEU-Hunnan-v2.blend`，另存副本后再编辑。场景以米为单位，+X 朝东，+Y 朝北。默认相机为 **60 号生活服务中心北入口**，画幅为 2560 × 1440。47 张图像已打包。视口中的简化树冠用于减轻交互负担，Cycles 渲染时会显示枝叶。
 
 1. 将任意面板切换到文本编辑器。打开「02 · 机位索引.txt」，也可在图集中按地点查找机位编号。
 2. 打开「01 · 选择机位和光照.py」，把开头的 `VIEW=0` 改成 `VIEW=14`。使用整数，个位数无需前导零。
@@ -14,9 +14,9 @@
 
 ## 从源码生成工程
 
-07R 在第六版校园底模上增建和替换几何。GitHub 的 [v1.0.0](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) 对应这份 46 机位底模。已建好的图书馆主体与内景、田径场等随底模载入。新一轮建模、场地调整、材质和机位由本版代码生成。
+v2 在上一版校园底模上增建和替换几何。GitHub 的 [v1.0.0](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) 对应这份 46 机位底模。已建好的图书馆主体与内景、田径场等随底模载入。新一轮建模、场地调整、材质和机位由本版代码生成。
 
-下载并解压发布页的 `NEU-Hunnan-07R-source.zip`，或使用主分支根目录。以下命令在 Linux 和 Bash 下执行。建模只需 Blender 4.5.17 LTS、curl 和常用 GNU 命令行工具，可在 CPU 上完成。首次运行会下载约 441 MB 的底模，请预留数 GB 磁盘空间。
+下载并解压发布页的 `NEU-Hunnan-v2-source.zip`，或使用主分支根目录。以下命令在 Linux 和 Bash 下执行。建模只需 Blender 4.5.17 LTS、curl 和常用 GNU 命令行工具，可在 CPU 上完成。首次运行会下载约 441 MB 的底模，请预留数 GB 磁盘空间。
 
 ```bash
 sha256sum --quiet -c INPUTS.sha256
@@ -24,14 +24,16 @@ export BLENDER=/path/to/blender
 bash build.sh
 ```
 
-如果 Blender 已在 PATH 中，可略过第二行。离线使用时，先将 v1.0.0 中的 `NEU-Hunnan.blend` 复制到项目根目录，命名为 `baseline.blend`。脚本会核对 SHA-256，并在输入有误或输出已存在时停止。不要把 07R 本身当作底模。
+如果 Blender 已在 PATH 中，可略过第二行。离线使用时，先将 v1.0.0 中的 `NEU-Hunnan.blend` 复制到项目根目录，命名为 `baseline.blend`。脚本会核对 SHA-256，并在输入有误或输出已存在时停止。不要把 v2 本身当作底模。
 
 | 路径 | 用途 |
 | --- | --- |
 | `baseline.blend` | 原始校园，仅供读取 |
-| `delivery/NEU-Hunnan-07R.blend` | 新生成的可编辑工程 |
+| `delivery/NEU-Hunnan-v2.blend` | 新生成的可编辑工程 |
 | `logs/rebuild.log` | 各模块的构建进度 |
-| `info/NEU-Hunnan-07R-build.json` | 对象、集合、机位与新增构件统计 |
+| `info/NEU-Hunnan-v2-build.json` | 对象、集合、机位与新增构件统计 |
+
+在只有公开底模的环境中，Blender 保存时可能提示 `Keeping packed image`。这是因为外部贴图源文件没有随底模分发，Blender 会保留已嵌入的图像。验证时请检查 `info/NEU-Hunnan-v2-package.json` 中的 `packed_image_count` 为 47 且 `dependencies` 各项为空。
 
 `INPUTS.sha256` 用于核对未修改的源码。发布页的 `SHA256SUMS` 则用于核对下载的成品和源码压缩包。Blender 保存时的对象顺序和环境可能影响文件摘要，请用下方检查对比重建结果。
 
@@ -58,7 +60,7 @@ export PYTHON="$PWD/.venv/bin/python"
 bash src/validate.sh
 ```
 
-结果写入 `info/NEU-Hunnan-07R-review.json`。正常情况下 `flags` 为空，机位编号 1 至 426 连续且无重复，打包图像为 47 张。不同机器上也可先运行 `bash src/validate.sh --blender-only`，再将生成的 info 目录带到装有 Python 依赖的环境，执行 `bash src/validate.sh --reports-only`。
+结果写入 `info/NEU-Hunnan-v2-review.json`。正常情况下 `flags` 为空，机位编号 1 至 426 连续且无重复，打包图像为 47 张。不同机器上也可先运行 `bash src/validate.sh --blender-only`，再将生成的 info 目录带到装有 Python 依赖的环境，执行 `bash src/validate.sh --reports-only`。
 
 ## 批量出图
 

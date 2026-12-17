@@ -1,54 +1,54 @@
-name: Build and publish the 07R campus
+name: Publish v2 filenames and verified source package
 on:
   push:
-    branches: [campus-07r]
+    branches: [campus-v2]
 permissions:
   contents: write
 jobs:
-  release:
+  package:
     if: github.event.created && github.repository == 'stephenzhang0529/NEU-Hunnan-3D'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      THREADS: '4'
-      BLENDER: /tmp/blender-4.5.17-linux-x64/blender
+    timeout-minutes: 10
     steps:
-      - name: Check out the 07R generator
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify the official Blender 4.5.17 LTS archive
-        run: |
-          curl -fLS --retry 4 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz
-          echo 'b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d  /tmp/blender.tar.xz' | sha256sum -c -
-          tar -xJf /tmp/blender.tar.xz -C /tmp
-          "$BLENDER" --version
-      - name: Rebuild the campus from the verified public base
+      - name: Verify v2 source inputs and assemble the archive
         run: |
           sha256sum --quiet -c INPUTS.sha256
-          bash build.sh
-      - name: Reopen the compressed project and test camera and lighting changes
-        run: |
-          zstd --test delivery/NEU-Hunnan-07R.blend
-          "$BLENDER" -b delivery/NEU-Hunnan-07R.blend --disable-autoexec -t 4 --python-exit-code 1 -P src/check_package.py
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          p=json.loads(Path('info/NEU-Hunnan-07R-package.json').read_text())
-          assert p['packed_image_count']==47 and not any(p['dependencies'].values())
-          assert not p['autostart'] and p['relative_output'] and p['round_trip']
-          assert p['cameras']=={'n':426,'missing':[],'duplicates':[]}
-          assert p['default'].startswith('60 ') and p['aspect']==[2560,1440]
-          PY
-          git archive --format=zip --prefix=NEU-Hunnan-07R/ -o delivery/NEU-Hunnan-07R-source.zip HEAD -- src info atlas credits build.sh requirements.txt LICENSE README.md BUILD.md INPUTS.sha256 .gitignore
-          cd delivery
-          sha256sum NEU-Hunnan-07R.blend NEU-Hunnan-07R-source.zip > SHA256SUMS
-          cat SHA256SUMS
-      - name: Publish the verified Blender project and matching modeling sources
+          git archive --format=zip --prefix=NEU-Hunnan-v2/ -o NEU-Hunnan-v2-source.zip HEAD -- src info atlas credits build.sh requirements.txt LICENSE README.md BUILD.md INPUTS.sha256 .gitignore
+          unzip -q NEU-Hunnan-v2-source.zip -d /tmp/check
+          (cd /tmp/check/NEU-Hunnan-v2 && sha256sum --quiet -c INPUTS.sha256)
+          echo 'f5f104160e201c701a5e6de654696d88fe2f6e87256b0f5c288147e47b76ed9e  NEU-Hunnan-v2.blend' > SHA256SUMS
+          sha256sum NEU-Hunnan-v2-source.zip >> SHA256SUMS
+      - name: Update the existing v2.0.0 release without changing the scene bytes or tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.0.0 delivery/NEU-Hunnan-07R.blend delivery/NEU-Hunnan-07R-source.zip delivery/SHA256SUMS \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title '东北大学浑南校区 · 07R 完整校园与 426 个机位' \
-            --notes-file README.md
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases"
+          gh api "$api/tags/v2.0.0" > /tmp/before.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/before.json'))
+          assert r['id']==485919329 and not r.get('immutable')
+          assets={item['id']:item['digest'] for item in r['assets']}
+          assert assets[894338193]=='sha256:f5f104160e201c701a5e6de654696d88fe2f6e87256b0f5c288147e47b76ed9e'
+          assert assets[894338192]=='sha256:c3048c26c1656d95220990f964df85bc23292b92d412de916303957357b25b1a'
+          assert assets[894338196]=='sha256:fd059ddad44132084e39ac38d46f335180ca06b72427dc750f17866ac789766a'
+          PY
+          gh api -X PATCH "$api/assets/894338193" -f name=NEU-Hunnan-v2.blend --silent
+          gh api -X PATCH "$api/assets/894338192" -f name=NEU-Hunnan-v2-source.zip --silent
+          gh release upload v2.0.0 NEU-Hunnan-v2-source.zip SHA256SUMS --clobber
+          gh release edit v2.0.0 --title '东北大学浑南校区 · v2 完整校园与 426 个机位' --notes-file README.md
+          gh api "$api/tags/v2.0.0" > /tmp/after.json
+          python3 - <<'PY'
+          import hashlib,json
+          r=json.load(open('/tmp/after.json'))
+          checks={item['name']:item['digest'] for item in r['assets']}
+          for line in open('SHA256SUMS'):
+              digest,name=line.split()
+              assert checks[name]=='sha256:'+digest
+          assert checks['SHA256SUMS']=='sha256:'+hashlib.sha256(open('SHA256SUMS','rb').read()).hexdigest()
+          assert r['tag_name']=='v2.0.0' and 'v2' in r['name']
+          PY

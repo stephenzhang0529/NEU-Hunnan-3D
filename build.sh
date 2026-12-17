@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Rebuild the 07R campus from the public 46-camera scene.
+# Rebuild the v2 campus from the public 46-camera scene.
 set -euo pipefail
 cd "$(dirname "$0")"
-if [[ -e delivery/NEU-Hunnan-07R.blend || -L delivery/NEU-Hunnan-07R.blend ]]; then
+if [[ -e delivery/NEU-Hunnan-v2.blend || -L delivery/NEU-Hunnan-v2.blend ]]; then
   echo 'Output already exists. Use a fresh directory to protect your changes.' >&2
   exit 2
 fi
