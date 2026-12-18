@@ -5,7 +5,8 @@ https://github.com/stephenzhang0529/NEU-Hunnan-3D
 模型中的楼层、跨度、植栽与部分材质由公开资料估算，不能用作竣工记录或工程依据。
 
 代码与作品
-原有权利人拥有的程序代码按仓库 LICENSE 中的 MIT 条款提供。
+贡献者有权许可的原创程序及其配套软件文档采用 MIT。嵌入的校徽、题字、图形数据等第三方内容单独适用原有权利。
+详见仓库根目录 THIRD_PARTY_NOTICES.md。
 项目作者有权授权的模型和渲染图按 CC BY 4.0 提供。
 https://creativecommons.org/licenses/by/4.0/
 署名示例  NEU Hunnan 3D contributors · CC BY 4.0 · https://github.com/stephenzhang0529/NEU-Hunnan-3D

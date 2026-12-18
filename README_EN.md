@@ -1,6 +1,6 @@
 # Northeastern University · Hunnan Campus in Blender
 
-**[Download the v2 scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)** · [Gallery](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [Camera map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map) · [Camera index](CAMERAS.md) · [Modeling scripts](src/) · [中文](README.md)
+**[Download the v2 scene](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)** · [Gallery](https://stephenzhang0529.github.io/NEU-Hunnan-3D/) · [Camera map](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map) · [Camera index](CAMERAS.md) · [Modeling scripts](src/) · [Licensing](THIRD_PARTY_NOTICES.md) · [中文](README.md)
 
 [![Aerial view of the library and academic buildings along the campus axis](docs/views/05.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5)
 
@@ -32,7 +32,7 @@ In the Text Editor, open **01 · 选择机位和光照.py**. Set `VIEW=14`, keep
 
 ## Rebuild v2
 
-Extract the [source package](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2-source.zip) or use the repository root on Linux. Run the following commands with Blender 4.5.17 LTS, Bash and curl installed.
+Extract the [source package with notices](https://github.com/stephenzhang0529/NEU-Hunnan-3D/archive/refs/heads/campus-v2.zip) or use the repository root on Linux. Run the following commands with Blender 4.5.17 LTS, Bash and curl installed.
 
 ```bash
 sha256sum --quiet -c INPUTS.sha256
@@ -48,10 +48,14 @@ python3 -m venv .venv
 PYTHON="$PWD/.venv/bin/python" bash src/validate.sh
 ```
 
-See the [build guide](BUILD.md) for module paths, batch rendering and 42 separate panorama positions. The [release](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0) includes download checksums. The [earlier generator](legacy/v1/) and [standalone models](models/) remain available.
+See the [build guide](BUILD.md) for module paths, batch rendering and 42 separate panorama positions. The [release](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0) retains the original ZIP and its download checksums. Use the included `INPUTS.sha256` to verify the build inputs of the branch archive. The [earlier generator](legacy/v1/) and [standalone models](models/) remain available.
 
 ## Scope and licensing
 
 Some dimensions and details, including the smaller west gate, are estimates. Interiors cover selected spaces. Gallery views come from several rendering passes. Use the v2 scene as the current reference. Please include the camera number and location when [reporting a discrepancy](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues). [Pull requests](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls) are welcome.
 
-Code is licensed under [MIT](LICENSE). Models and renders are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where the authors hold the rights. [Map data](credits/ways.json) © OpenStreetMap contributors, ODbL 1.0. Poly Haven assets, fonts, institutional marks and other third-party content retain their respective terms. See [credits](credits/CREDITS.txt).
+- **Software** · [MIT](LICENSE) covers original code and accompanying software documentation that the contributors can license. Embedded artwork and external data retain their own terms.
+- **Models and renders** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) applies only to licensable original contributions. Credit the creators, identify the source and licence, and indicate changes when sharing.
+- **Map data** · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [Data and reuse notes](credits/OSM.md).
+
+**Neither project licence grants third-party rights in institutional marks, calligraphy, sculptures or architectural designs.** This includes outlines stored as coordinates, curves and meshes. Check permissions before extracting or redistributing them. See [Third-party notices](THIRD_PARTY_NOTICES.md) and [sources](credits/CREDITS.txt).

@@ -1,5 +1,7 @@
 # 构建与渲染 / Build and render
 
+[项目许可与第三方素材](../../THIRD_PARTY_NOTICES.md) · [旧版资料说明](CREDITS.txt) · [地图数据与许可](src/base/OSM.md)
+
 ## 完整校园 / Full campus
 
 先下载 [NEU-Hunnan.blend](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v1.0.0/NEU-Hunnan.blend)。保留这个文件即可编辑和渲染。下方源码生成步骤是可选项。需要用影集参数重新渲染时，将单文件放在主分支的仓库根目录（与 build.sh 同级），再从根目录执行下面的命令。

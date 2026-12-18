@@ -1,6 +1,6 @@
 # 东北大学浑南校区 · NEU Hunnan 3D
 
-**[下载 v2 完整工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)**　[在线图集](https://stephenzhang0529.github.io/NEU-Hunnan-3D/)　[机位地图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map)　[机位索引](CAMERAS.md)　[建模源码](src/)　[构建指南](BUILD.md)　[English](README_EN.md)
+**[下载 v2 完整工程](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)**　[在线图集](https://stephenzhang0529.github.io/NEU-Hunnan-3D/)　[机位地图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#map)　[机位索引](CAMERAS.md)　[建模源码](src/)　[构建指南](BUILD.md)　[许可声明](THIRD_PARTY_NOTICES.md)　[English](README_EN.md)
 
 [![从东南方向俯瞰图书馆、学馆群与校园中轴](docs/views/05.webp)](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#5)
 
@@ -14,7 +14,7 @@ v2 把校园外景和室内样段放在同一个可编辑场景里。这一版�
 
 - **看校园**　打开[全部机位](https://stephenzhang0529.github.io/NEU-Hunnan-3D/#grid)按地名搜索，或在[道路详图](https://stephenzhang0529.github.io/NEU-Hunnan-3D/roads.html)查看路面和标线。
 - **改模型**　用 Blender 4.5 LTS 打开 [NEU-Hunnan-v2.blend](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2.blend)。在文本编辑器打开「01 · 选择机位和光照.py」，将 `VIEW` 改为机位编号，按 **Alt + P**，再按 **F12**。试试 14 号夜景，场灯和曝光会随相机一起切换。
-- **从源码重建**　下载[建模源码包](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/NEU-Hunnan-v2-source.zip)，按[构建指南](BUILD.md)运行 `bash build.sh`。脚本自动获取并校验 46 机位底模，再生成 v2。[文件校验值](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/download/v2.0.0/SHA256SUMS)
+- **从源码重建**　下载[含许可声明的建模源码包](https://github.com/stephenzhang0529/NEU-Hunnan-3D/archive/refs/heads/campus-v2.zip)，按[构建指南](BUILD.md)运行 `bash build.sh`。脚本自动获取并校验 46 机位底模，再生成 v2。使用包内 `INPUTS.sha256` 核对构建输入。[原始发布包和对应校验值](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v2.0.0) 仍可下载。
 
 ## 红砖立面与室内空间
 
@@ -44,4 +44,10 @@ v2 把校园外景和室内样段放在同一个可编辑场景里。这一版�
 
 如果你熟悉这里，欢迎在 [Issues](https://github.com/stephenzhang0529/NEU-Hunnan-3D/issues) 中附上**机位编号、地点和具体差异**，也欢迎提交 [Pull Request](https://github.com/stephenzhang0529/NEU-Hunnan-3D/pulls)。
 
-代码采用 [MIT](LICENSE) 许可。作者有权授权的模型与渲染图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再利用请署名并注明修改。[地图数据](credits/ways.json) © OpenStreetMap contributors，遵循 ODbL 1.0。部分材质、植被和天空来自 Poly Haven。字体、校标及其他第三方内容保留各自权利，详见 [素材与署名](credits/CREDITS.txt)。
+## 许可与第三方素材
+
+- **程序**　[MIT](LICENSE) 适用于项目有权许可的原创程序和配套软件文档。脚本所含字形、图案和外部数据按各自权利处理。
+- **模型与渲染图**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 仅覆盖贡献者有权许可的原创部分。分享时请注明作者、来源、许可与修改。
+- **地图数据**　© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [数据与使用说明](credits/OSM.md)。
+
+**校徽、手书校名、建筑题字、雕塑、建筑设计等涉及的第三方权利不随项目授予。** 工程中的曲线、网格及源码中的图形坐标也适用此边界。提取、改编或再发布前请核实所需权限。详见[第三方素材与许可声明](THIRD_PARTY_NOTICES.md)及[资料来源](credits/CREDITS.txt)。
