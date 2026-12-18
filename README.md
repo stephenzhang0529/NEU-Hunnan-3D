@@ -8,6 +8,12 @@
 
 在 Blender 文本编辑器中打开「01 · 选择机位和光照.py」，将 `VIEW` 设为 1 至 426 的整数。鼠标留在编辑器中按 Alt + P，再按 F12 渲染。可试试 21 号图书馆中庭、146 号华天馆或 14 号夜场。无需开启脚本自动执行。
 
-**从源码重建**请下载 `NEU-Hunnan-v2-source.zip` 并阅读 BUILD.md。脚本会下载并校验 v1.0.0 底模。SHA256SUMS 可用于核对这两个文件。
+**从源码重建**　解压本分支的 ZIP 后，请在根目录按 [BUILD.md](BUILD.md) 操作。使用 `INPUTS.sha256` 校验构建输入。脚本会下载并校验 v1.0.0 底模。发布页的 `SHA256SUMS` 仅对应原始发布附件。
 
-本项目为非官方视觉重建。代码采用 MIT 许可，作者有权授权的模型与渲染图采用 CC BY 4.0。地图数据 © OpenStreetMap contributors，适用 ODbL 1.0。第三方素材及字体许可见源码包 credits 目录。
+## 许可与第三方素材
+
+- **程序**　[MIT](LICENSE) 适用于项目有权许可的原创程序和配套软件文档。脚本所含字形、图案和外部数据按各自权利处理。
+- **模型与渲染图**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 仅覆盖贡献者有权许可的原创部分。分享时请注明作者、来源、许可与修改。
+- **地图数据**　© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [数据与使用说明](credits/OSM.md)。
+
+**校徽、手书校名、建筑题字、雕塑、建筑设计等涉及的第三方权利不随项目授予。** 工程中的曲线、网格及源码中的图形坐标也适用此边界。提取、改编或再发布前请核实所需权限。详见[第三方素材与许可声明](THIRD_PARTY_NOTICES.md)及[资料来源](credits/CREDITS.txt)。

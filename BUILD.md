@@ -16,7 +16,7 @@
 
 v2 在上一版校园底模上增建和替换几何。GitHub 的 [v1.0.0](https://github.com/stephenzhang0529/NEU-Hunnan-3D/releases/tag/v1.0.0) 对应这份 46 机位底模。已建好的图书馆主体与内景、田径场等随底模载入。新一轮建模、场地调整、材质和机位由本版代码生成。
 
-下载并解压发布页的 `NEU-Hunnan-v2-source.zip`，或使用主分支根目录。以下命令在 Linux 和 Bash 下执行。建模只需 Blender 4.5.17 LTS、curl 和常用 GNU 命令行工具，可在 CPU 上完成。首次运行会下载约 441 MB 的底模，请预留数 GB 磁盘空间。
+下载并解压[含许可声明的 v2 分支源码包](https://github.com/stephenzhang0529/NEU-Hunnan-3D/archive/refs/heads/campus-v2.zip)，或使用主分支根目录。原始发布包 `NEU-Hunnan-v2-source.zip` 仍可用于复现。以下命令在 Linux 和 Bash 下执行。建模只需 Blender 4.5.17 LTS、curl 和常用 GNU 命令行工具，可在 CPU 上完成。首次运行会下载约 441 MB 的底模，请预留数 GB 磁盘空间。
 
 ```bash
 sha256sum --quiet -c INPUTS.sha256
@@ -76,5 +76,7 @@ GPUS=0 bash src/pano.sh 1
 静帧的 426 个编号和全景的 42 个点位单独计数。全景坐标见 [lookouts7.json](info/lookouts7.json)。可用 `GPUS="0 1"` 把不同机位分配到两张卡上。
 
 ## 来源与许可
+
+构建和渲染不会重新授权底模中的第三方素材。请同时查看[第三方素材声明](THIRD_PARTY_NOTICES.md)和[地图数据许可](credits/OSM.md)。v1 底模及 v2 源码中的校徽、手书题名和其他艺术作品所涉及的第三方权利均不随代码或模型许可授予。
 
 请保留 [地图和素材署名](credits/CREDITS.txt)、[中文字体说明](credits/FONT-NOTICE.txt)、[中文字体许可](credits/FONT-LICENSE.txt) 和 [Liberation 字体许可](credits/Liberation-LICENSE.txt)。参考照片、视频和卫星底图未随源码分发。
