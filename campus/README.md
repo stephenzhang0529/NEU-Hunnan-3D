@@ -1,5 +1,7 @@
 # 完整校园 · 46 机位 / Full campus scene
 
+本工程含校徽及手书题名。下载、复用前请参阅[第三方素材与许可声明](../THIRD_PARTY_NOTICES.md)和[地图数据说明](../src/base/OSM.md)。
+
 本目录含一份 Blender 4.5 LTS 工程的 18 个连续二进制分卷。解压下载的 ZIP 后，在本目录中任选一种方式还原。若已下载完整的 `NEU-Hunnan.blend`，直接用 Blender 打开，无需重组。
 
 - **Windows**　双击 `restore.cmd`，脚本会用系统 PowerShell 合并并核对文件。

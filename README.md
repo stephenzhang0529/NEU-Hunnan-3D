@@ -8,6 +8,14 @@
 
 [重组说明](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/README.md) · [新增机位和复现渲染](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/campus/RENDER.md) · [建模源码与独立建筑](https://github.com/stephenzhang0529/NEU-Hunnan-3D/tree/main)
 
-此为非官方视觉重建，部分结构和尺寸由公开资料估算。请在有权使用的范围内修改或再发布。模型中可授权的原创部分采用 CC BY 4.0，校名题字、校徽、建筑设计及其他第三方权利不随本项目授予。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0。详见[参考资料及授权](https://github.com/stephenzhang0529/NEU-Hunnan-3D/blob/campus-v1/CREDITS.txt)。
+这是非官方视觉重建，场景中的部分形态与尺寸为推估。
 
 SHA-256 · `c4da11c0c7ae892068db81826d0b17738d7eb8390400e2e9c17161c8e250b528`
+
+## 许可与第三方素材
+
+- **程序**　[MIT](LICENSE) 适用于项目有权许可的原创程序和配套软件文档。脚本所含字形、图案和外部数据按各自权利处理。
+- **模型与渲染图**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 仅覆盖贡献者有权许可的原创部分。分享时请注明作者、来源、许可与修改。
+- **地图数据**　© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [数据与使用说明](src/base/OSM.md)。
+
+**校徽、手书校名、建筑题字、雕塑、建筑设计等涉及的第三方权利不随项目授予。** 工程中的曲线、网格及源码中的图形坐标也适用此边界。提取、改编或再发布前请核实所需权限。详见[第三方素材与许可声明](THIRD_PARTY_NOTICES.md)及[资料来源](CREDITS.txt)。
